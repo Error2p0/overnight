@@ -94,13 +94,13 @@ test('posun hodín: s dôkazmi 3. kola je možný len jeden', () => {
     const H = min(facts.clock.victim_watch.stopped_at) + d;
     const ohnostroj = min('00:30') - min('00:00') === d;                    // skutočná polnoc pri H 00:30
     const humoreska = min('23:30') - min('23:00') === d;                    // rozhlas
-    const kava = H >= min('23:20'); const ustrizok = H >= min('23:14');     // žil, resp. po žrebovaní
+    const kava = H >= min('23:20');     // žil
     const telo = min('00:05') - H <= 45 && min('00:05') - H >= 0;           // teplota tela
-    return ohnostroj && humoreska && kava && ustrizok && telo;
+    return ohnostroj && humoreska && kava && telo;
   });
   assert.deepEqual(mozne, [facts.clock.offset_minutes]);
   // Každý z nezávislých okruhov vyvracia nulový posun aj sám.
-  assert.ok(min('23:05') < min('23:20') && min('23:05') < min('23:14') && min('00:05') - min('23:05') > 45);
+  assert.ok(min('23:05') < min('23:20') && min('00:05') - min('23:05') > 45);
 });
 
 for (const hraju of zostavy) {

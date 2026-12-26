@@ -3,7 +3,7 @@
 export const postavy = [
 {
   id:'klara', meno:'Klára Hradná', kratko:'Klára', rola:'manželka riaditeľa hotela', vek:38,
-  kostym:'Tmavé večerné šaty alebo sako, dlhé perly, prísny účes.',
+  kostym:'Tmavé večerné šaty alebo sako, perly alebo iný šperk, prísny účes.',
   verejne:'Hotel Vdovin štít postavili za jej veno. Hostia ju poznajú ako dokonalú hostiteľku, ktorá si pamätá meno každého psa aj každú nezaplatenú účtenku.',
   kto:'Do hotela ste vložili celé veno. Kornel ho chcel predať, peniaze si nechať a na jar sa rozviesť. Hotel je váš život a nemienili ste sa len prizerať.',
   tajomstvo:'Kúpili ste si falošné potvrdenie, že váš manžel je duševne chorý a nesmie nič podpisovať. Vystavil ho doktor Lipták. Na oplátku ste mu sľúbili, že mu odpustíte dlh.',
@@ -22,7 +22,7 @@ export const postavy = [
   vecer:[
     ['19:30','jedalen','Večera. Sedeli ste vedľa Kornela a usmievali ste sa.'],
     ['22:30','chodba','Preniesli ste si kufor s cennosťami do inej izby. Pre istotu.'],
-    ['22:45','chodba','Išli ste okolo kancelárie. Juraj Sivoň tam na Kornela kričal.'],
+    ['22:45','chodba','Zastavili ste sa pri dverách kancelárie. Juraj Sivoň tam na Kornela kričal. Ako ste počúvali, roztrhol sa vám náhrdelník a perly sa rozkotúľali.'],
     ['23:00','salon','Tombola. Na pódiu ste až do 23:15 odovzdávali ceny.'],
     ['23:20','kniznica','Išli ste hore do knižnice a čakali ste sama na doktora Liptáka. Prišiel až o 23:40 a odovzdal vám potvrdenie. Boli ste spolu do 23:50.'],
     ['23:50','salon','Zišli ste na prípitok.']],
@@ -31,9 +31,9 @@ export const postavy = [
         urobte:'Privítajte hostí ako pani domu, pripite na Kornelovu pamiatku a navrhnite, aby každý povedal, kde bol o 23:05.',
         skryte:'Že ste po tombole boli v knižnici a na koho ste čakali. Povedzte len: „Bola som hore, viac nepoviem.“',
         opytajte:['Juraja: o čom sa s Kornelom hádal?','Margity: čo sa stane s jej zálohou?'] },
-    2:{ viete:['Po tombole niekto vyhodil vyžrebované ústrižky do vzduchu ako konfety. Zachytili sa hosťom vo vlasoch aj na šatách.','Spomenuli ste si na účet za lano, ktoré prasklo Matejovi Sivoňovi. Kornel kúpil to najlacnejšie. Je na vás, či to poviete.'],
+    2:{ viete:['Perla pri kancelárii je vaša. O 22:45 ste počúvali pri pootvorených dverách a roztrhol sa vám náhrdelník.','Spomenuli ste si na účet za lano, ktoré prasklo Matejovi Sivoňovi. Kornel kúpil to najlacnejšie. Je na vás, či to poviete.'],
         urobte:'Ponúknite niekomu dohodu: vy pomôžete jemu, on vám. Najlepšie medzi štyrmi očami.',
-        skryte:'Ak sa niekto spýta na kufor, pokojne sa priznajte. Boli v ňom len cennosti. O potvrdení mlčte.',
+        skryte:'Že ste počúvali pri dverách a že ste niesli kufor. Boli v ňom len cennosti. Ak sa niekto pýta priamo, neklamte.',
         opytajte:['Floriána: prečo je celý večer taký nervózny?','Doktora: ako dlho bol Kornel mŕtvy?'] },
     3:{ viete:['Teraz ide o vraždu. Na otázku, kde ste boli, odpovedzte pravdivo: od 23:20 ste boli v knižnici na poschodí. Do 23:40 sama, potom s doktorom Liptákom. Prečo, to si môžete nechať pre seba.','Knižnica je v opačnom krídle než kancelária. Nič ste nepočuli.'],
         urobte:'Vyzvite všetkých, aby postupne povedali, kde boli celú poslednú hodinu pred prípitkom.',
@@ -176,7 +176,7 @@ export const postavy = [
   vecer:[
     ['19:30','jedalen','Večera. S Kornelom ste neprehovorili ani slovo.'],
     ['22:45','kancelaria','V kancelárii ste sa s Kornelom pohádali. O 22:55 ste odišli a on žil.'],
-    ['23:05','terasa','Kým bola v salóne tombola, odhŕňali ste sám na terase sneh a skladali ste ohňostroj, ktorý pre víchricu zrušili.'],
+    ['23:05','terasa','Kým bola v salóne tombola, odhŕňali ste sám na terase sneh a skladali ste ohňostroj, ktorý pre víchricu zrušili. Dnu ste prišli tesne pred 23:30.'],
     ['23:30','zamestnanecka','Zohrievali ste sa sám v zamestnaneckej izbe pri rozhlasovom prijímači až do 23:50. O 23:45 vám kuchárka Apolónia doniesla čaj.'],
     ['23:50','salon','Prišli ste na prípitok.']],
   kola:{
@@ -199,12 +199,12 @@ export const postavy = [
   verejne:'Overuje podpisy, závety aj dobré mravy. Na Silvestra tradične žrebuje tombolu, lebo nikto iný v spoločnosti nemá takú dôveryhodnú tvár.',
   kto:'Pracujete pre Hradných pätnásť rokov. Máte dobrú povesť, drahý vkus a na burze posledný rok veľmi zlú ruku.',
   tajomstvo:'Kornela ste zabili vy. Margita vám zverila zálohu 200 000 korún a vy ste ju prehrali na burze. Pri podpise zmluvy by sa to ukázalo. Kornel si vyžiadal list z banky a o všetkom vedel. O 23:35 ste ho v kancelárii udreli soškou kamzíka a list ste hodili do krbu.',
-  podozrenie:'Kornel vám pri večeri pred všetkými povedal, že si na budúci rok nájde lacnejšieho notára.',
+  podozrenie:'Kornel vám pri večeri niečo pošepkal a vy ste zbledli. Niekto si to mohol všimnúť.',
   ciele:[
     ['Neoznačí vás viac ako polovica ostatných.',3],
     ['Aspoň dvaja označia tú istú nevinnú osobu.',1]],
   vztahy:[
-    ['klara','Verí vám. Nechajte to tak.'],
+    ['klara','Zdedí hotel. Každý vie, že sa s Kornelom nemali radi.'],
     ['liptak','Hráva karty a prehráva. Dlží Kornelovi peniaze.'],
     ['kardosova','Čaká na svoju zálohu. Upokojte ju.'],
     ['florian','Dostal výpoveď. Dobrý podozrivý.'],
@@ -213,20 +213,20 @@ export const postavy = [
     ['drobna','Všetko si zapisuje. Dávajte si pozor na slová.']],
   vecer:[
     ['19:30','jedalen','Večera. Kornel vám potichu oznámil, že po polnoci chce vidieť zálohu.'],
-    ['23:00','salon','Tombola. Do 23:15 ste na pódiu žrebovali pred celým salónom. Ústrižky ste potom vyhodili do vzduchu ako konfety.'],
+    ['23:00','salon','Tombola. Do 23:15 ste na pódiu žrebovali pred celým salónom.'],
     ['23:30','kancelaria','Vyšli ste zadným schodiskom do kancelárie. O 23:35 ste Kornela udreli. List z banky ste hodili do krbu.'],
     ['23:45','salon','Vrátili ste sa do salóna.'],
     ['00:00','salon','Pripili ste si so všetkými.']],
   kola:{
-    1:{ viete:['Viete, že sa to stalo o 23:35. Rozbité hodinky však ukazujú 23:05! Nerozumiete prečo, ale zachraňuje vás to: o 23:05 ste žrebovali pred celým salónom.'],
+    1:{ viete:['Viete, že sa to stalo o 23:35. Rozbité hodinky však ukazujú 23:05! Nerozumiete prečo, ale zachraňuje vás to: o 23:05 ste žrebovali pred celým salónom. Neobhajujte ich však príliš horlivo.'],
         urobte:'Prečítajte nahlas indíciu „Vreckové hodinky“. Potom povedzte peknú spomienku na Kornela.',
         skryte:'Vašu vinu. Ako jediný smiete o vražde klamať. Ak sa niekto spýta na čas po tombole: do prípitku ste vraj sedeli v salóne vzadu a počúvali Lolu Perlovú. V sále bolo plno a šero. Povedzte to hneď a pokojne, vyhýbanie je podozrivé.',
         opytajte:['Juraja: kde bol o 23:05 a kto ho videl?','Floriána: kde bol počas tomboly?'] },
-    2:{ viete:['Obhorený list z krbu je list z banky o zálohe. To podstatné zhorelo, vyzerá ako obyčajná upomienka. Dlhy má doktor, o peniaze ide aj Margite a dediť bude Klára. Naveďte reč na nich.','V kancelárii vám z manžety vypadol ústrižok z tomboly. Po žrebovaní však lietali po celom salóne ako konfety, mohol ho priniesť ktokoľvek.'],
+    2:{ viete:['Obhorený list z krbu je list z banky o zálohe. To podstatné zhorelo, vyzerá ako obyčajná upomienka. Dlhy má doktor, o peniaze ide aj Margite a dediť bude Klára. Naveďte reč na nich.'],
         urobte:'Ako právnik zhrňte prípad proti jednej osobe podľa vlastného výberu.',
         skryte:'Kde ste naozaj boli po 23:30. Trvajte na tom, že ste sedeli v salóne. Tiež to, že záloha už neexistuje. Sami o nej nezačínajte. Ak sa na ňu niekto spýta, povedzte pokojne a bez váhania: „Leží v banke celá, výpis ukážem ráno.“',
         opytajte:['Doktora: mohol sa v čase smrti mýliť?','Kláry: čo mala v noci na chodbe na práci?'] },
-    3:{ viete:['Pozor na lístok od kapelníka. Ak ste spomínali kapelu, povedzte, že ste mysleli tanec pred tombolou.','O zálohe povedzte, že je v poriadku. Obhorený list môže byť o komkoľvek.','Zistite, kto okrem vás nemá svedka. Práve na toho sa oplatí ukázať.'],
+    3:{ viete:['Pozor na výpoveď kuchárky. Ak ste spomínali kapelu, povedzte, že ste mysleli tanec pred tombolou.','O zálohe povedzte, že je v poriadku. Obhorený list môže byť o komkoľvek.','Bez svedka je aj Klára. Bola hore sama, dedí hotel a rozvod by ju pripravil o všetko. Ukážte na ňu.'],
         urobte:'Prihovorte sa stolu ako starý priateľ rodiny a požiadajte, aby nikto nesúdil unáhlene.',
         skryte:'Svoju vinu. Ak vás niekto obviní, spýtajte sa ho, prečo sám nehovorí celú pravdu.',
         opytajte:['Kláry a Juraja: kto vás videl po 23:20?'] } }

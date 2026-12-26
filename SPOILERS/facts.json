@@ -423,8 +423,8 @@
    "id": "K2",
    "who": "klara",
    "round": 2,
-   "fact": "Po tombole niekto vyhodil vyžrebované ústrižky do vzduchu ako konfety.",
-   "proves": "Ústrižok je dôkaz o čase, nie o osobe."
+   "fact": "Perla je z jej náhrdelníka, roztrhol sa o 22:45 pri dverách.",
+   "proves": "Vysvetľuje falošnú stopu."
   },
   {
    "id": "K3",
@@ -544,7 +544,8 @@
    "claim_place": "salon",
    "truth_place": "kancelaria",
    "refuted_by": [
-    "C12"
+    "C13",
+    "C9"
    ],
    "note": "Nikto ho v salóne nevidel. Ak spomenie kapelu, prezradí sa: kapela nehrala."
   },
@@ -658,13 +659,6 @@
    ]
   },
   {
-   "id": "C8",
-   "round": 2,
-   "title": "Ústrižok z tomboly",
-   "essential": true,
-   "proves": "Vražda sa stala až po žrebovaní č. 27 o H 23:14. O osobe nehovorí nič."
-  },
-  {
    "id": "C9",
    "round": 3,
    "title": "Program rozhlasu",
@@ -679,25 +673,11 @@
    "proves": "Kornel žil o H 23:20."
   },
   {
-   "id": "C11",
-   "round": 3,
-   "title": "Zápisnica z tomboly",
-   "essential": true,
-   "proves": "Č. 27 vyžrebované o H 23:14, žreboval Blaho."
-  },
-  {
-   "id": "C12",
-   "round": 3,
-   "title": "Lístok od kapelníka",
-   "essential": true,
-   "proves": "Pri vystúpení o H 23:30 kapela nehrala. Kto ju chválil, v salóne nebol."
-  },
-  {
    "id": "C13",
    "round": 3,
    "title": "Výpoveď kuchárky Apolónie",
    "essential": true,
-   "proves": "Juraj bol o H 23:45 v zamestnaneckej izbe. Na H 23:35 svedka nemá.",
+   "proves": "Od H 23:30 kapela nehrala (sedela v kuchyni). Juraj bol o H 23:45 v zamestnaneckej izbe, na H 23:35 svedka nemá.",
    "red_herring_for": [
     "sivon"
    ]
@@ -708,6 +688,16 @@
    "title": "Ohňostroj v doline (číta sa nahlas)",
    "essential": true,
    "proves": "Skutočná polnoc nastala o H 00:30."
+  },
+  {
+   "id": "C14",
+   "round": 2,
+   "title": "Perla",
+   "essential": false,
+   "proves": "Klára počúvala pri dverách o H 22:45, nie o vražde.",
+   "red_herring_for": [
+    "klara"
+   ]
   }
  ],
  "scene_changes_when_absent": {
