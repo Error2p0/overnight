@@ -50,8 +50,13 @@ export const uvod = {
   polnoc:`Hodiny v salóne odbili polnoc. Pripili ste si, objímali ste sa, len riaditeľ neprišiel. O päť minút išli po neho recepčný Florián a doktor Lipták. Našli ho v kancelárii. Bol mŕtvy a nebola to nehoda.\n\nTelefón nefunguje. Polícia príde najskôr ráno. A vrah je medzi vami.`,
   kolo1:`Hodiny v salóne ukazujú 00:10. Všetci sedíte pri jednom stole. Otvorte si brožúru na strane „Kto ste“.`,
   kolo2:`Hodiny v salóne ukazujú 00:20. Doktor a Florián sa vrátili do kancelárie a prezreli ju dôkladnejšie. Na stôl položili, čo našli.`,
-  kolo3:`Hodiny v salóne ukazujú 00:30. Víchrica zrazu utíchla a mraky sa roztrhli. Pozriete sa z okna. Hlboko v doline práve v tejto chvíli vyletel prvý ohňostroj. Potom druhý, tretí, celé údolie svieti. A zdola počuť zvony zo všetkých kostolov naraz.\n\nZa dverami medzitým čaká personál. Priniesli papiere a chcú niečo povedať.`
+  kolo3:`Hodiny v salóne ukazujú 00:30. Víchrica zrazu utíchla a mraky sa roztrhli. Pozriete sa z okna. Hlboko v doline práve v tejto chvíli vyletel prvý ohňostroj. Potom druhý, tretí, celé údolie svieti. A zdola počuť zvony zo všetkých kostolov naraz.\n\nPozriete na hodiny v salóne a potom na rozbité hodinky na stole. Koľko vlastne ukazovali hodiny v hoteli, keď sa Kornelovi rozbili tie jeho?\n\nZa dverami medzitým čaká personál. Priniesli papiere a chcú niečo povedať.`
 };
+export const napovedy = [
+  ['Prvá nápoveda','Kornelove hodinky šli presne podľa stanice. V doline oslavujú polnoc teraz. Ktoré hodiny teda nešli dobre a o koľko?'],
+  ['Druhá nápoveda','Keď sa Kornelove hodinky rozbili o 23:05, hodiny v hoteli ukazovali 23:35. Otázka na 23:05 je preto zbytočná. Spýtajte sa každého, kde bol o 23:35 a kto ho tam videl.'],
+  ['Tretia nápoveda','O 23:35 nemali svedka len traja. Jeden z nich však počul niečo, čo si nemohol vymyslieť: porovnajte jeho slová s Programom rozhlasu. Druhý bol hore už skôr, no kroky na zadnom schodisku prišli zdola a zbehli zase dolu.']
+];
 export const vypovede = {
   lola:{ titul:'Výpoveď Loly Perlovej', text:`„Od začiatku tomboly až do prípitku som bola v salóne. Najprv som spievala medzi ťahmi, od 23:30 do 23:50 som mala veľké vystúpenie. Videl ma celý salón. Kornel mi dlhoval gážu, ale o život by som ho nepripravila.“`, pozn:'Hostia zo salóna jej slová potvrdzujú. Lola nie je vrah. Išla si ľahnúť a do hry už nezasiahne.' },
   drobna:{ titul:'Výpoveď Ireny Drobnej', text:`„Počas tomboly som vyvolávala fotografie v tmavej komore. Potom som od 23:30 do 23:50 sedela v prvom rade a počúvala Lolu Perlovú. Predtým, o 22:30, som na chodbe videla pani Kláru s kufrom.“`, pozn:'Hostia pri vedľajšom stole potvrdzujú, že od 23:30 sedela v prvom rade. Irena nie je vrah. Išla si ľahnúť a do hry už nezasiahne.' }

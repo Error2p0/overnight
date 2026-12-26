@@ -51,6 +51,12 @@ test('indície súhlasia s facts.json', () => {
   assert.equal(stopy.length, facts.clues.filter(c => c.id.startsWith('C')).length);
 });
 
+test('nápovedy neprezrádzajú meno a sedia s posunom', async () => {
+  const { napovedy } = await import('../nastroje/obsah.mjs'); const s = text(napovedy);
+  for (const p of postavy) assert.ok(!s.includes(p.kratko.split(' ').pop()));
+  assert.ok(s.includes(facts.murder.H) && s.includes(facts.murder.T));
+});
+
 test('každý má tajomstvo, ciele, podozrenie a úlohu v každom kole', () => {
   assert.equal(postavy.length, 8);
   for (const p of postavy) {

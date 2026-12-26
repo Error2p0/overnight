@@ -15,7 +15,7 @@ ${S(`<h1>Čo vás čaká</h1>${linka}
 <p>Za chýbajúcu postavu prečítate v 1. kole kartu z obálky „Neprítomní hostia“. Ak niekto odriekne na poslednú chvíľu, dajte jeho povinnú postavu hráčovi, ktorý mal nepovinnú.</p>
 <h3>Kto dostane ktorú postavu</h3><p>Postavu môže hrať ktokoľvek bez ohľadu na pohlavie, mená pokojne upravte. Nesmelým hosťom dajte Juraja alebo Floriána, výrečným Kláru, Margitu alebo Oskara. Nikto pritom nevie, kto je vrah, ani vy.</p>
 <h3>Obsah a vek</h3><p>Hra je od 16 rokov. Spomína sa v nej smrť blízkeho, dlhy, rozvod, podvod a alkohol. Nič sa neopisuje krvavo. Ak niekto z hostí nedávno niekoho stratil, povedzte mu to vopred.</p>
-<h3>Čo si pripraviť</h3>${zoz(['vytlačené súbory (ďalšia strana), nožnice, lepidlo','14 obálok C5: 3 na indície, 1 na riešenie, 1 na neprítomných, 1 na hlasovanie, 8 na brožúry','ceruzku pre každého','misku alebo podnos, do ktorého hostia odložia hodinky a telefóny','večeru, ktorú netreba naraz podávať a sledovať'])}`)}
+<h3>Čo si pripraviť</h3>${zoz(['vytlačené súbory (ďalšia strana), nožnice, lepidlo','15 obálok C5: 3 na indície, 1 na riešenie, 1 na neprítomných, 1 na nápovedy, 1 na hlasovanie, 8 na brožúry','ceruzku pre každého','misku alebo podnos, do ktorého hostia odložia hodinky a telefóny','večeru, ktorú netreba naraz podávať a sledovať'])}`)}
 ${S(`<h1>Tlač bez prezradenia</h1>${linka}
 <p>Hráte tiež, preto si nepokazte prekvapenie. Súbory v priečinku <b>SPOILERS/tlac</b> neotvárajte na čítanie, len ich pošlite do tlačiarne a papiere berte potlačenou stranou dole. Najlepšie je požiadať niekoho, kto nehrá.</p>
 <table class="mriezka"><tr><th style="width:62mm">Súbor</th><th>Čo s ním</th></tr>
@@ -27,7 +27,7 @@ ${S(`<h1>Tlač bez prezradenia</h1>${linka}
 <tr><td>SPOILERS/tlac/brozury-do-mobilu</td><td>Namiesto tlače môžete každému poslať jeho súbor. Neotvárajte cudzie.</td></tr>
 <tr><td>SPOILERS/tlac/indicie.pdf</td><td>Jednostranne. Pred každým kolom je titulný list, ktorý povie, čo patrí do ktorej obálky.</td></tr>
 <tr><td>SPOILERS/tlac/riesenie.pdf</td><td>Jednostranne, 4 strany. Prvá strana je bezpečná. Zalepte do obálky „Riešenie“.</td></tr></table>
-<p style="margin-top:3mm">Všetko je pripravené na čiernobielu tlač na papier A4. Pri tlači zvoľte skutočnú veľkosť (100 %). Pri 8 hráčoch je to asi 42 listov.</p>
+<p style="margin-top:3mm">Všetko je pripravené na čiernobielu tlač na papier A4. Pri tlači zvoľte skutočnú veľkosť (100 %). Pri 8 hráčoch je to asi 50 listov.</p>
 <h3>Nemáte obojstrannú tlač?</h3><p>Vytlačte z brožúry strany 1 a 3, papiere vráťte do tlačiarne čistou stranou a vytlačte strany 2 a 4. Skúste to najprv na jednej brožúre. Alebo pošlite hosťom verziu do mobilu.</p>
 <h3>Atmosféra</h3><p>Sviečky, stará lampa, šálky a poháre po starých rodičoch. Pustite tichú hudbu dvadsiatych rokov, džez alebo valčíky. Na stôl dajte konfety a papierové čiapky, veď je Silvester.</p>
 <h3>Jednoduché menu</h3><p>Kapustnica alebo vývar pred hrou, studená misa a chlebíčky počas hry, koláč po hlasovaní. Prípitok aj bez alkoholu.</p>`)}
@@ -48,6 +48,6 @@ ${S(`<h1>Začiatky kôl</h1>${linka}<h3>1. kolo</h3>${citaj(uvod.kolo1)}<h3>2. k
 ${S(`<h1>Body a pomoc</h1>${linka}
 <h3>Body</h3>${zoz(['Správny vrah: 3 body. Správny dôvod: 1 bod navyše. Správne vysvetlené, ako a kedy sa to stalo: 1 bod navyše.','Vrah: namiesto toho body podľa svojich cieľov.','Každý si pripočíta body za splnené osobné ciele z brožúry.','Najlepší herecký výkon: 1 bod, vyberie stôl.'])}
 <table class="mriezka"><tr><th>Meno</th><th style="width:26mm">Vrah a dôvod</th><th style="width:26mm">Ciele</th><th style="width:26mm">Herec</th><th style="width:26mm">Spolu</th></tr>${postavy.map(p => `<tr><td>${p.meno}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</table>
-<h3>Keď to viazne</h3>${zoz(['<b>Ticho pri stole:</b> vyzvite dvojice, nech sa idú päť minút rozprávať vedľa.','<b>Všetci sa pozerajú na jedného:</b> spýtajte sa, čo dokazuje opak.','<b>Hráči nevedia, čo s indíciou:</b> nech ju niekto prečíta nahlas a každý povie, čo z nej vyplýva preňho.','<b>Niekto povedal, čo nemal:</b> nevadí. Povie, že si to musel popliesť, a hrá sa ďalej.','<b>V 3. kole sa ťažko hľadá súvislosť:</b> navrhnite, aby si všetci porovnali časy na indíciách.'])}
+<h3>Keď to viazne</h3>${zoz(['<b>Ticho pri stole:</b> vyzvite dvojice, nech sa idú päť minút rozprávať vedľa.','<b>Všetci sa pozerajú na jedného:</b> spýtajte sa, čo dokazuje opak.','<b>Hráči nevedia, čo s indíciou:</b> nech ju niekto prečíta nahlas a každý povie, čo z nej vyplýva preňho.','<b>Niekto povedal, čo nemal:</b> nevadí. Povie, že si to musel popliesť, a hrá sa ďalej.','<b>V 3. kole sa ťažko hľadá súvislosť:</b> navrhnite, aby si všetci porovnali časy na indíciách. Ak to nepomôže, otvorte obálku „Nápovedy“, vždy len jednu.'])}
 <h3>Keď mešká čas</h3><p>Skráťte voľný rozhovor v 1. kole, nie v treťom.</p>`)}`;
 }
