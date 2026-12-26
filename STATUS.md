@@ -7,3 +7,6 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 
 ## Log
 - 23:58 started, folders created
+- 00:06 murder-mystery: story data, texts, consistency tests (T1–T4) done
+- 00:30 murder-mystery: all PDFs built and looked at; playtests 1–9 run, difficulty tuned after each
+- 00:50 murder-mystery: hint cards and README added; playtests 13–14 running; card-game design started
