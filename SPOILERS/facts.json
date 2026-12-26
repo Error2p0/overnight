@@ -1,121 +1,692 @@
 {
-  "version": 1,
-  "setting": {
-    "date": "1927-12-31",
-    "place": "Horský hotel Vdovin štít",
-    "victim": "Kornel Hradný",
-    "body_found_H": "00:05"
+ "version": 1,
+ "setting": {
+  "date": "1927-12-31",
+  "place": "Horský hotel Vdovin štít",
+  "victim": "Kornel Hradný",
+  "body_found_H": "00:05"
+ },
+ "clock": {
+  "note": "T = skutočný čas, H = čas na hotelových hodinách. Od posunu platí H = T + 30 min.",
+  "offset_minutes": 30,
+  "moved_at_T": "20:30",
+  "moved_by": "florian",
+  "why": "Opcia na kúpu hotela platí do polnoci 31. 12.; chcel, aby prepadla skôr.",
+  "murderer_knew": false,
+  "victim_watch": {
+   "stopped_at": "23:05",
+   "shows": "T",
+   "why": "denne nastavované podľa signálu zo stanice"
   },
-  "clock": {
-    "note": "T = skutočný čas, H = čas na hotelových hodinách. Od posunu platí H = T + 30 min.",
-    "offset_minutes": 30,
-    "moved_at_T": "20:30",
-    "moved_by": "florian",
-    "why": "Opcia na kúpu hotela platí do polnoci 31. 12.; chcel, aby prepadla skôr.",
-    "murderer_knew": false,
-    "victim_watch": { "stopped_at": "23:05", "shows": "T", "why": "denne nastavované podľa signálu zo stanice" },
-    "office_has_hotel_clock": false,
-    "guests_have_watches": false
+  "office_has_hotel_clock": false,
+  "guests_have_watches": false
+ },
+ "murder": {
+  "murderer": "blaho",
+  "T": "23:05",
+  "H": "23:35",
+  "place": "kancelaria",
+  "weapon": "bronzový kamzík",
+  "motive": "Spreneveril zálohu 200 000 Kč, ktorú mal v úschove. Pri podpise zmluvy by ju musel vydať; Kornel už mal list z banky.",
+  "acted_alone": true
+ },
+ "locations": {
+  "salon": "Salón (prízemie, pódium, krb, hotelové hodiny)",
+  "kancelaria": "Kancelária riaditeľa (poschodie, bez hotelových hodín)",
+  "kniznica": "Knižnica (poschodie, opačné krídlo)",
+  "recepcia": "Recepcia (prízemie, pri schodisku)",
+  "buda": "Telefónna búdka (prízemie, vedľa schodiska)",
+  "fajciarsky": "Fajčiarsky salónik (prízemie, za salónom)",
+  "terasa": "Terasa (vonku)",
+  "zamestnanecka": "Zamestnanecká izba (suterén, rozhlasový prijímač)",
+  "ambulancia": "Ambulancia (poschodie)",
+  "kotolna": "Kotolňa a hodinová skriňa (suterén)",
+  "komora": "Tmavá komora (suterén)",
+  "chodba": "Chodba na poschodí",
+  "jedalen": "Jedáleň (prízemie)"
+ },
+ "characters": {
+  "klara": {
+   "name": "Klára Hradná",
+   "optional": false,
+   "secret": "Dala si vystaviť falošné potvrdenie, že manžel je nepríčetný, aby zastavila predaj hotela.",
+   "goal": "Nikto to nevysloví nahlas; hotel nepredať bez nej.",
+   "motive": "Manžel chcel predať hotel aj jej veno a rozviesť sa."
   },
-  "murder": { "murderer": "blaho", "T": "23:05", "H": "23:35", "place": "kancelaria", "weapon": "bronzový kamzík",
-    "motive": "Spreneveril zálohu 200 000 Kč, ktorú mal v úschove. Pri podpise zmluvy by ju musel vydať; Kornel už mal list z banky.",
-    "acted_alone": true },
-  "locations": {
-    "salon": "Salón (prízemie, pódium, krb, hotelové hodiny)",
-    "kancelaria": "Kancelária riaditeľa (poschodie, bez hotelových hodín)",
-    "kniznica": "Knižnica (poschodie, opačné krídlo)",
-    "recepcia": "Recepcia (prízemie, pri schodisku)",
-    "buda": "Telefónna búdka (prízemie, vedľa schodiska)",
-    "fajciarsky": "Fajčiarsky salónik (prízemie, za salónom)",
-    "terasa": "Terasa (vonku)",
-    "zamestnanecka": "Zamestnanecká izba (suterén, rozhlasový prijímač)",
-    "ambulancia": "Ambulancia (poschodie)",
-    "kotolna": "Kotolňa a hodinová skriňa (suterén)",
-    "komora": "Tmavá komora (suterén)",
-    "chodba": "Chodba na poschodí",
-    "jedalen": "Jedáleň (prízemie)"
+  "liptak": {
+   "name": "MUDr. Tobiáš Lipták",
+   "optional": false,
+   "secret": "Napísal to falošné potvrdenie výmenou za odpustenie dlhu.",
+   "goal": "Zbaviť sa dlhu 12 000 Kč.",
+   "motive": "Dlhoval obeti 12 000 Kč z kariet a hrozila mu výpoveď."
   },
-  "characters": {
-    "klara":    { "name": "Klára Hradná", "optional": false, "secret": "Dala si vystaviť falošné potvrdenie, že manžel je nepríčetný, aby zastavila predaj hotela.", "goal": "Nikto to nevysloví nahlas; hotel nepredať bez nej.", "motive": "Manžel chcel predať hotel aj jej veno a rozviesť sa." },
-    "liptak":   { "name": "MUDr. Tobiáš Lipták", "optional": false, "secret": "Napísal to falošné potvrdenie výmenou za odpustenie dlhu.", "goal": "Zbaviť sa dlhu 12 000 Kč.", "motive": "Dlhoval obeti 12 000 Kč z kariet a hrozila mu výpoveď." },
-    "kardosova":{ "name": "Margita Kardošová", "optional": false, "secret": "Je pred krachom, zvyšok kúpnej ceny nemá.", "goal": "Predĺženie opcie; nikto nezistí, že nemá peniaze.", "motive": "O polnoci jej prepadla opcia aj záloha." },
-    "florian":  { "name": "Florián Zvonár", "optional": false, "secret": "Posunul hlavné hodiny o 30 minút dopredu.", "goal": "Sľub práce alebo penzie.", "motive": "Po predaji ho čakala výpoveď bez penzie." },
-    "sivon":    { "name": "Juraj Sivoň", "optional": false, "secret": "Napísal obeti výhražný list.", "goal": "Verejné uznanie, že za smrť brata mohlo lacné lano.", "motive": "Bratova smrť na lane, ktoré obeť kúpila lacno." },
-    "blaho":    { "name": "JUDr. Oskar Blaho", "optional": false, "secret": "Spreneveril zálohu a zabil.", "goal": "Neoznačí ho väčšina.", "motive": "Pozri murder.motive." },
-    "lola":     { "name": "Lola Perlová", "optional": true, "secret": "Je nemanželská dcéra obete.", "goal": "Povedať to vo vhodnej chvíli a byť prijatá.", "motive": "Otec ju neuznal a dlhoval jej gážu." },
-    "drobna":   { "name": "Irena Drobná", "optional": true, "secret": "Je novinárka pod falošnou zámienkou a vošla do cudzej kancelárie.", "goal": "Získať súhlas dvoch ľudí na zverejnenie ich príbehu.", "motive": "Obeť jej zhabala poznámky a hrozila súdom." }
+  "kardosova": {
+   "name": "Margita Kardošová",
+   "optional": false,
+   "secret": "Je pred krachom, zvyšok kúpnej ceny nemá.",
+   "goal": "Predĺženie opcie; nikto nezistí, že nemá peniaze.",
+   "motive": "O polnoci jej prepadla opcia aj záloha."
   },
-  "timeline": [
-    { "H": "19:00", "T": "19:00", "who": ["klara","liptak","kardosova","florian","sivon","blaho","lola","drobna","OBET"], "where": "salon", "what": "Hodinky do striebornej misy, misu zamkne Kornel do trezoru." },
-    { "H": "19:30", "T": "19:30", "who": ["klara","liptak","kardosova","sivon","blaho","lola","drobna","OBET"], "where": "jedalen", "what": "Večera." },
-    { "H": "21:00", "T": "20:30", "who": ["florian"], "where": "kotolna", "what": "Zablikajú svetlá; posun hodín.", "secret": true },
-    { "H": "22:00", "T": "21:30", "who": ["OBET"], "where": "kancelaria", "what": "Kornel odchádza do kancelárie." },
-    { "H": "22:30", "T": "22:00", "who": ["drobna","klara"], "where": "chodba", "what": "Irena sa zakráda po chodbe, vidí Kláru s kufrom." },
-    { "H": "22:45", "T": "22:15", "who": ["klara"], "where": "chodba", "what": "Klára počuje z kancelárie hádku." },
-    { "H": "22:45", "T": "22:15", "who": ["sivon","OBET"], "where": "kancelaria", "what": "Hádka. Klára ich počuje z chodby.", "heard_by": ["klara"] },
-    { "H": "22:55", "T": "22:25", "who": ["sivon"], "where": "terasa", "what": "Juraj odchádza od živého Kornela na terasu, chystá ohňostroj." },
-    { "H": "23:00", "T": "22:30", "until_H": "23:15", "who": ["blaho","klara","lola"], "where": "salon", "what": "Tombola. Blaho žrebuje, Klára odovzdáva ceny, Lola spieva medzi ťahmi.", "npc": "plný salón" },
-    { "H": "23:05", "T": "22:35", "who": ["liptak"], "where": "ambulancia", "what": "Sám, prepisuje potvrdenie." },
-    { "H": "23:05", "T": "22:35", "who": ["kardosova"], "where": "buda", "what": "Sama, skúša mŕtvy telefón." },
-    { "H": "23:05", "T": "22:35", "who": ["florian"], "where": "kotolna", "what": "Sám, prikladá a kontroluje hodinovú skriňu." },
-    { "H": "23:05", "T": "22:35", "who": ["sivon"], "where": "terasa", "what": "Sám vonku, odhŕňa sneh." },
-    { "H": "23:05", "T": "22:35", "who": ["drobna"], "where": "komora", "what": "Sama, vyvoláva fotografie." },
-    { "H": "23:20", "T": "22:50", "who": ["OBET"], "where": "kancelaria", "what": "Kornel podpíše objednávkový lístok na kávu.", "npc": "Betka" },
-    { "H": "23:30", "T": "23:00", "until_H": "23:50", "who": ["klara","liptak"], "where": "kniznica", "what": "Falošné potvrdenie, odpustenie dlhu." },
-    { "H": "23:30", "T": "23:00", "until_H": "23:50", "who": ["kardosova","florian"], "where": "recepcia", "what": "Margita podpláca Floriána; počujú kroky na zadnom schodisku za stenou." },
-    { "H": "23:30", "T": "23:00", "until_H": "23:50", "who": ["sivon"], "where": "zamestnanecka", "what": "Počúva rozhlas, kuchárka mu nesie čaj.", "npc": "Apolónia" },
-    { "H": "23:30", "T": "23:00", "until_H": "23:50", "who": ["lola","drobna"], "where": "salon", "what": "Lola spieva, Irena sedí v prvom rade.", "npc": "plný salón" },
-    { "H": "23:30", "T": "23:00", "until_H": "23:45", "who": ["blaho"], "where": "kancelaria", "what": "Odchádza zo salóna, o 23:35 vražda, spáli list z banky, o 23:45 späť.", "secret": true },
-    { "H": "23:45", "T": "23:15", "who": ["blaho"], "where": "salon", "what": "Vrátil sa do salóna." },
-    { "H": "23:50", "T": "23:20", "who": ["klara","liptak","kardosova","florian","sivon","blaho","lola","drobna"], "where": "salon", "what": "Nástup na prípitok." },
-    { "H": "00:00", "T": "23:30", "who": ["klara","liptak","kardosova","florian","sivon","blaho","lola","drobna"], "where": "salon", "what": "Hotel oslavuje polnoc." },
-    { "H": "00:05", "T": "23:35", "who": ["florian","liptak"], "where": "kancelaria", "what": "Nájdu telo." },
-    { "H": "00:30", "T": "00:00", "who": ["klara","liptak","kardosova","florian","sivon","blaho","lola","drobna"], "where": "salon", "what": "Ohňostroj a zvony z doliny." }
-  ],
-  "knowledge": [
-    { "id": "K1", "who": "klara", "round": 1, "fact": "O 22:45 počula hádku Juraja s Kornelom.", "proves": "Kornel žil o H 22:45." },
-    { "id": "K2", "who": "klara", "round": 2, "fact": "Blaho si vyžrebované ústrižky odkladal do vrecka vesty.", "proves": "Ústrižok č. 27 mal pri sebe Blaho." },
-    { "id": "K3", "who": "liptak", "round": 1, "fact": "Rana zozadu ťažkým predmetom, smrť okamžitá.", "proves": "Spôsob." },
-    { "id": "K4", "who": "liptak", "round": 2, "fact": "Podľa tepla tela nanajvýš tri štvrte hodiny po smrti, skôr polhodina.", "proves": "Smrť nie pred H 23:20." },
-    { "id": "K5", "who": "kardosova", "round": 1, "fact": "V novembri zložila 200 000 Kč do úschovy notárovi.", "proves": "Peniaze mal Blaho." },
-    { "id": "K6", "who": "kardosova", "round": 2, "fact": "Okolo H 23:30 počula za stenou na zadnom schodisku kroky v mestských topánkach.", "proves": "Vrah išiel hore okolo H 23:30; nebol to Juraj v okovaných topánkach." },
-    { "id": "K7", "who": "florian", "round": 1, "fact": "Kancelária nebola zamknutá; jediný kľúč od trezoru mal Kornel.", "proves": "Prístup mal ktokoľvek." },
-    { "id": "K8", "who": "florian", "round": 3, "fact": "Posunul hodiny o pol hodiny dopredu.", "proves": "H = T + 30." },
-    { "id": "K9", "who": "sivon", "round": 1, "fact": "Odchádzal o 22:55, Kornel žil a čakal na potvrdenie z banky.", "proves": "Kornel žil o H 22:55; ide o banku." },
-    { "id": "K10", "who": "sivon", "round": 2, "fact": "O 23:30 podľa hotelových hodín hrali v rozhlase Humoresku.", "proves": "S programom: H = T + 30." },
-    { "id": "K11", "who": "blaho", "round": 1, "fact": "Od 23:00 do 23:15 žreboval.", "proves": "Alibi na H 23:05 (pravdivé, ale nepodstatné)." },
-    { "id": "K12", "who": "lola", "round": 1, "fact": "Blaho aj Klára boli počas tomboly na pódiu.", "proves": "Duplikát K11.", "essential": false },
-    { "id": "K13", "who": "drobna", "round": 1, "fact": "Videla Kláru o 22:30 s kufrom.", "proves": "Falošná stopa.", "essential": false },
-    { "id": "K14", "who": "lola", "round": 2, "fact": "Počas vystúpenia videla v prvom rade Irenu.", "proves": "Alibi nepovinnej postavy.", "essential": false },
-    { "id": "K15", "who": "drobna", "round": 2, "fact": "Počas Lolinho vystúpenia sedela v prvom rade.", "proves": "Alibi nepovinnej postavy.", "essential": false }
-  ],
-  "lies": [
-    { "who": "blaho", "about": "murder", "claim": "Od 23:30 do 23:45 bol sám vo fajčiarskom salóniku a písal novoročný príhovor.", "claim_place": "fajciarsky", "truth_place": "kancelaria", "refuted_by": ["C12"] },
-    { "who": "blaho", "about": "money", "claim": "Záloha je v poriadku na účte.", "refuted_by": ["C14"] }
-  ],
-  "dodges": [
-    { "who": "klara", "about": "kde bola o 23:30", "until_round": 3 },
-    { "who": "liptak", "about": "kde bol o 23:30", "until_round": 3 },
-    { "who": "kardosova", "about": "prečo bola na recepcii", "until_round": 3 },
-    { "who": "florian", "about": "hodiny", "until_round": 3 },
-    { "who": "sivon", "about": "autor výhražného listu", "until_round": 3 }
-  ],
-  "clues": [
-    { "id": "C1", "round": 1, "title": "Náčrt kancelárie", "essential": true, "proves": "Miesto a spôsob; v kancelárii nie sú hotelové hodiny." },
-    { "id": "C2", "round": 1, "title": "Vreckové hodinky", "essential": true, "proves": "Smrť o T 23:05.", "red_herring_for": ["liptak","kardosova","florian","sivon","drobna"] },
-    { "id": "C3", "round": 1, "title": "Dohoda o kúpe", "essential": true, "proves": "Záloha je u notára; opcia končí o polnoci." },
-    { "id": "C4", "round": 1, "title": "Program večera", "essential": true, "proves": "Tombola 23:00, vystúpenie 23:30." },
-    { "id": "C5", "round": 2, "title": "Obhorený list", "essential": true, "proves": "Niekto po vražde pálil list z banky.", "red_herring_for": ["kardosova"] },
-    { "id": "C6", "round": 2, "title": "List bez podpisu", "essential": false, "proves": "Falošná stopa.", "red_herring_for": ["sivon"] },
-    { "id": "C7", "round": 2, "title": "Stolový kalendár", "essential": false, "proves": "Kornel mal spor s každým.", "red_herring_for": ["klara","liptak","kardosova","florian","sivon"] },
-    { "id": "C8", "round": 2, "title": "Ústrižok z tomboly", "essential": true, "proves": "Vrah bol v kancelárii až po žrebovaní o H 23:14." },
-    { "id": "C9", "round": 2, "title": "Program rozhlasu", "essential": true, "proves": "Humoreska sa vysielala o T 23:00." },
-    { "id": "C10", "round": 3, "title": "Lístok z kuchyne", "essential": true, "proves": "Kornel žil o H 23:20." },
-    { "id": "C11", "round": 3, "title": "Zápisnica z tomboly", "essential": true, "proves": "Č. 27 vyžrebované o H 23:14, žreboval Blaho." },
-    { "id": "C12", "round": 3, "title": "Výpoveď chyžnej Betky", "essential": true, "proves": "Fajčiarsky salónik bol H 23:25–23:50 okrem Betky prázdny." },
-    { "id": "C13", "round": 3, "title": "Výpoveď kuchárky Apolónie", "essential": true, "proves": "Juraj bol H 23:30–23:45 v zamestnaneckej izbe." },
-    { "id": "C14", "round": 3, "title": "Odpis listu z banky", "essential": true, "proves": "Účet úschovy notára je prázdny." },
-    { "id": "E3", "round": 3, "title": "Ohňostroj v doline (číta sa nahlas)", "essential": true, "proves": "Skutočná polnoc nastala o H 00:30." }
-  ],
-  "scene_changes_when_absent": { "lola": "Hrá ako výpoveď na karte; salón ju videl celý čas.", "drobna": "Hrá ako výpoveď na karte; salón ju videl celý čas." }
+  "florian": {
+   "name": "Florián Zvonár",
+   "optional": false,
+   "secret": "Posunul hlavné hodiny o 30 minút dopredu.",
+   "goal": "Sľub práce alebo penzie.",
+   "motive": "Po predaji ho čakala výpoveď bez penzie."
+  },
+  "sivon": {
+   "name": "Juraj Sivoň",
+   "optional": false,
+   "secret": "Napísal obeti výhražný list.",
+   "goal": "Verejné uznanie, že za smrť brata mohlo lacné lano.",
+   "motive": "Bratova smrť na lane, ktoré obeť kúpila lacno."
+  },
+  "blaho": {
+   "name": "JUDr. Oskar Blaho",
+   "optional": false,
+   "secret": "Spreneveril zálohu a zabil.",
+   "goal": "Neoznačí ho väčšina.",
+   "motive": "Pozri murder.motive."
+  },
+  "lola": {
+   "name": "Lola Perlová",
+   "optional": true,
+   "secret": "Je nemanželská dcéra obete.",
+   "goal": "Povedať to vo vhodnej chvíli a byť prijatá.",
+   "motive": "Otec ju neuznal a dlhoval jej gážu."
+  },
+  "drobna": {
+   "name": "Irena Drobná",
+   "optional": true,
+   "secret": "Je novinárka pod falošnou zámienkou a vošla do cudzej kancelárie.",
+   "goal": "Získať súhlas dvoch ľudí na zverejnenie ich príbehu.",
+   "motive": "Obeť jej zhabala poznámky a hrozila súdom."
+  }
+ },
+ "timeline": [
+  {
+   "H": "19:00",
+   "T": "19:00",
+   "who": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon",
+    "blaho",
+    "lola",
+    "drobna",
+    "OBET"
+   ],
+   "where": "salon",
+   "what": "Hodinky do striebornej misy, misu zamkne Kornel do trezoru."
+  },
+  {
+   "H": "19:30",
+   "T": "19:30",
+   "who": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "sivon",
+    "blaho",
+    "lola",
+    "drobna",
+    "OBET"
+   ],
+   "where": "jedalen",
+   "what": "Večera."
+  },
+  {
+   "H": "21:00",
+   "T": "20:30",
+   "who": [
+    "florian"
+   ],
+   "where": "kotolna",
+   "what": "Zablikajú svetlá; posun hodín.",
+   "secret": true
+  },
+  {
+   "H": "22:00",
+   "T": "21:30",
+   "who": [
+    "OBET"
+   ],
+   "where": "kancelaria",
+   "what": "Kornel odchádza do kancelárie."
+  },
+  {
+   "H": "22:30",
+   "T": "22:00",
+   "who": [
+    "drobna",
+    "klara"
+   ],
+   "where": "chodba",
+   "what": "Irena sa zakráda po chodbe, vidí Kláru s kufrom."
+  },
+  {
+   "H": "22:45",
+   "T": "22:15",
+   "who": [
+    "klara"
+   ],
+   "where": "chodba",
+   "what": "Klára počuje z kancelárie hádku."
+  },
+  {
+   "H": "22:45",
+   "T": "22:15",
+   "who": [
+    "sivon",
+    "OBET"
+   ],
+   "where": "kancelaria",
+   "what": "Hádka. Klára ich počuje z chodby.",
+   "heard_by": [
+    "klara"
+   ]
+  },
+  {
+   "H": "22:55",
+   "T": "22:25",
+   "who": [
+    "sivon"
+   ],
+   "where": "terasa",
+   "what": "Juraj odchádza od živého Kornela na terasu, chystá ohňostroj."
+  },
+  {
+   "H": "23:00",
+   "T": "22:30",
+   "until_H": "23:15",
+   "who": [
+    "blaho",
+    "klara",
+    "lola"
+   ],
+   "where": "salon",
+   "what": "Tombola. Blaho žrebuje, Klára odovzdáva ceny, Lola spieva medzi ťahmi.",
+   "npc": "plný salón"
+  },
+  {
+   "H": "23:05",
+   "T": "22:35",
+   "who": [
+    "liptak"
+   ],
+   "where": "ambulancia",
+   "what": "Sám, prepisuje potvrdenie."
+  },
+  {
+   "H": "23:05",
+   "T": "22:35",
+   "who": [
+    "kardosova"
+   ],
+   "where": "buda",
+   "what": "Sama, skúša mŕtvy telefón."
+  },
+  {
+   "H": "23:05",
+   "T": "22:35",
+   "who": [
+    "florian"
+   ],
+   "where": "kotolna",
+   "what": "Sám, prikladá a kontroluje hodinovú skriňu."
+  },
+  {
+   "H": "23:05",
+   "T": "22:35",
+   "who": [
+    "sivon"
+   ],
+   "where": "terasa",
+   "what": "Sám vonku, odhŕňa sneh."
+  },
+  {
+   "H": "23:05",
+   "T": "22:35",
+   "who": [
+    "drobna"
+   ],
+   "where": "komora",
+   "what": "Sama, vyvoláva fotografie."
+  },
+  {
+   "H": "23:20",
+   "T": "22:50",
+   "who": [
+    "OBET"
+   ],
+   "where": "kancelaria",
+   "what": "Kornel podpíše objednávkový lístok na kávu.",
+   "npc": "Betka"
+  },
+  {
+   "H": "23:30",
+   "T": "23:00",
+   "until_H": "23:50",
+   "who": [
+    "klara",
+    "liptak"
+   ],
+   "where": "kniznica",
+   "what": "Falošné potvrdenie, odpustenie dlhu."
+  },
+  {
+   "H": "23:30",
+   "T": "23:00",
+   "until_H": "23:50",
+   "who": [
+    "kardosova",
+    "florian"
+   ],
+   "where": "recepcia",
+   "what": "Margita podpláca Floriána; počujú kroky na zadnom schodisku za stenou."
+  },
+  {
+   "H": "23:30",
+   "T": "23:00",
+   "until_H": "23:50",
+   "who": [
+    "sivon"
+   ],
+   "where": "zamestnanecka",
+   "what": "Počúva sám rozhlas (Humoreska), o 23:45 mu kuchárka nesie čaj.",
+   "proof": "K10+C9"
+  },
+  {
+   "H": "23:30",
+   "T": "23:00",
+   "until_H": "23:50",
+   "who": [
+    "lola",
+    "drobna"
+   ],
+   "where": "salon",
+   "what": "Lola spieva, Irena sedí v prvom rade.",
+   "npc": "plný salón"
+  },
+  {
+   "H": "23:30",
+   "T": "23:00",
+   "until_H": "23:45",
+   "who": [
+    "blaho"
+   ],
+   "where": "kancelaria",
+   "what": "Odchádza zo salóna, o 23:35 vražda, spáli list z banky, o 23:45 späť.",
+   "secret": true
+  },
+  {
+   "H": "23:45",
+   "T": "23:15",
+   "who": [
+    "blaho"
+   ],
+   "where": "salon",
+   "what": "Vrátil sa do salóna."
+  },
+  {
+   "H": "23:50",
+   "T": "23:20",
+   "who": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon",
+    "blaho",
+    "lola",
+    "drobna"
+   ],
+   "where": "salon",
+   "what": "Nástup na prípitok."
+  },
+  {
+   "H": "00:00",
+   "T": "23:30",
+   "who": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon",
+    "blaho",
+    "lola",
+    "drobna"
+   ],
+   "where": "salon",
+   "what": "Hotel oslavuje polnoc."
+  },
+  {
+   "H": "00:05",
+   "T": "23:35",
+   "who": [
+    "florian",
+    "liptak"
+   ],
+   "where": "kancelaria",
+   "what": "Nájdu telo."
+  },
+  {
+   "H": "00:30",
+   "T": "00:00",
+   "who": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon",
+    "blaho",
+    "lola",
+    "drobna"
+   ],
+   "where": "salon",
+   "what": "Ohňostroj a zvony z doliny."
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "K1",
+   "who": "klara",
+   "round": 1,
+   "fact": "O 22:45 počula hádku Juraja s Kornelom.",
+   "proves": "Kornel žil o H 22:45."
+  },
+  {
+   "id": "K2",
+   "who": "klara",
+   "round": 2,
+   "fact": "Po tombole niekto vyhodil vyžrebované ústrižky do vzduchu ako konfety.",
+   "proves": "Ústrižok je dôkaz o čase, nie o osobe."
+  },
+  {
+   "id": "K3",
+   "who": "liptak",
+   "round": 1,
+   "fact": "Rana zozadu ťažkým predmetom, smrť okamžitá.",
+   "proves": "Spôsob."
+  },
+  {
+   "id": "K4",
+   "who": "liptak",
+   "round": 2,
+   "fact": "Podľa tepla tela nanajvýš tri štvrte hodiny po smrti, skôr polhodina.",
+   "proves": "Smrť nie pred H 23:20."
+  },
+  {
+   "id": "K5",
+   "who": "kardosova",
+   "round": 1,
+   "fact": "V novembri zložila zálohu 200 000 Kč.",
+   "proves": "Ide o veľké peniaze."
+  },
+  {
+   "id": "K6",
+   "who": "kardosova",
+   "round": 2,
+   "fact": "Okolo H 23:30 počula za stenou na zadnom schodisku kroky v mestských topánkach.",
+   "proves": "Vrah išiel hore okolo H 23:30."
+  },
+  {
+   "id": "K7",
+   "who": "florian",
+   "round": 1,
+   "fact": "Kancelária nebola zamknutá; jediný kľúč od trezoru mal Kornel.",
+   "proves": "Prístup mal ktokoľvek."
+  },
+  {
+   "id": "K8",
+   "who": "florian",
+   "round": 3,
+   "fact": "Posunul hodiny o pol hodiny dopredu.",
+   "proves": "H = T + 30."
+  },
+  {
+   "id": "K9",
+   "who": "sivon",
+   "round": 1,
+   "fact": "Odchádzal o 22:55 a Kornel žil.",
+   "proves": "Kornel žil o H 22:55."
+  },
+  {
+   "id": "K10",
+   "who": "sivon",
+   "round": 2,
+   "fact": "O 23:30 podľa hotelových hodín hrali v rozhlase Humoresku.",
+   "proves": "S programom: H = T + 30, a zároveň to, že Juraj naozaj počúval."
+  },
+  {
+   "id": "K11",
+   "who": "blaho",
+   "round": 1,
+   "fact": "Od 23:00 do 23:15 žreboval.",
+   "proves": "Alibi na H 23:05 (pravdivé, ale nepodstatné)."
+  },
+  {
+   "id": "K12",
+   "who": "lola",
+   "round": 1,
+   "fact": "Blaho aj Klára boli počas tomboly na pódiu.",
+   "proves": "Duplikát K11.",
+   "essential": false
+  },
+  {
+   "id": "K13",
+   "who": "drobna",
+   "round": 1,
+   "fact": "Videla Kláru o 22:30 s kufrom.",
+   "proves": "Falošná stopa.",
+   "essential": false
+  },
+  {
+   "id": "K14",
+   "who": "lola",
+   "round": 2,
+   "fact": "Počas vystúpenia videla v prvom rade Irenu.",
+   "proves": "Alibi nepovinnej postavy.",
+   "essential": false
+  },
+  {
+   "id": "K15",
+   "who": "drobna",
+   "round": 2,
+   "fact": "Počas Lolinho vystúpenia sedela v prvom rade.",
+   "proves": "Alibi nepovinnej postavy.",
+   "essential": false
+  },
+  {
+   "id": "K16",
+   "who": "kardosova",
+   "round": 3,
+   "fact": "Účet úschovy jej zariadil notár.",
+   "proves": "K účtu č. 114 mal prístup Blaho."
+  }
+ ],
+ "lies": [
+  {
+   "who": "blaho",
+   "about": "murder",
+   "claim": "Od 23:30 do 23:45 bol sám vo fajčiarskom salóniku a písal novoročný príhovor.",
+   "claim_place": "fajciarsky",
+   "truth_place": "kancelaria",
+   "refuted_by": [
+    "C12",
+    "C9"
+   ],
+   "note": "Nevyvracia ju priamo jediná indícia, ale vylučovacia metóda: jediný bez svedka aj bez dôkazu znalosti."
+  },
+  {
+   "who": "blaho",
+   "about": "money",
+   "claim": "Záloha je v poriadku na účte.",
+   "refuted_by": [
+    "C5",
+    "C3",
+    "K16"
+   ]
+  }
+ ],
+ "dodges": [
+  {
+   "who": "klara",
+   "about": "kde bola o 23:30",
+   "until_round": 3
+  },
+  {
+   "who": "liptak",
+   "about": "kde bol o 23:30",
+   "until_round": 3
+  },
+  {
+   "who": "kardosova",
+   "about": "prečo bola na recepcii",
+   "until_round": 3
+  },
+  {
+   "who": "florian",
+   "about": "hodiny",
+   "until_round": 3
+  },
+  {
+   "who": "sivon",
+   "about": "autor výhražného listu",
+   "until_round": 3
+  }
+ ],
+ "clues": [
+  {
+   "id": "C1",
+   "round": 1,
+   "title": "Náčrt kancelárie",
+   "essential": true,
+   "proves": "Miesto a spôsob; v kancelárii nie sú hotelové hodiny."
+  },
+  {
+   "id": "C2",
+   "round": 1,
+   "title": "Vreckové hodinky",
+   "essential": true,
+   "proves": "Smrť o T 23:05.",
+   "red_herring_for": [
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon",
+    "drobna"
+   ]
+  },
+  {
+   "id": "C3",
+   "round": 1,
+   "title": "Dohoda o kúpe",
+   "essential": true,
+   "proves": "Záloha leží na účte úschovy č. 114; dohoda končí o polnoci."
+  },
+  {
+   "id": "C4",
+   "round": 1,
+   "title": "Program večera",
+   "essential": true,
+   "proves": "Tombola 23:00, vystúpenie 23:30."
+  },
+  {
+   "id": "C5",
+   "round": 2,
+   "title": "Obhorený list",
+   "essential": true,
+   "proves": "Niekto po vražde pálil list z banky o prázdnom účte č. 1… (č. 114 z C3).",
+   "red_herring_for": [
+    "kardosova",
+    "liptak"
+   ]
+  },
+  {
+   "id": "C6",
+   "round": 2,
+   "title": "List bez podpisu",
+   "essential": false,
+   "proves": "Falošná stopa.",
+   "red_herring_for": [
+    "sivon"
+   ]
+  },
+  {
+   "id": "C7",
+   "round": 2,
+   "title": "Stolový kalendár",
+   "essential": false,
+   "proves": "Kornel mal spor s každým.",
+   "red_herring_for": [
+    "klara",
+    "liptak",
+    "kardosova",
+    "florian",
+    "sivon"
+   ]
+  },
+  {
+   "id": "C8",
+   "round": 2,
+   "title": "Ústrižok z tomboly",
+   "essential": true,
+   "proves": "Vrah bol v kancelárii až po žrebovaní o H 23:14."
+  },
+  {
+   "id": "C9",
+   "round": 3,
+   "title": "Program rozhlasu",
+   "essential": true,
+   "proves": "Humoreska sa vysielala o T 23:00, operetné melódie o T 23:30. Potvrdzuje posun aj Jurajovo alibi."
+  },
+  {
+   "id": "C10",
+   "round": 3,
+   "title": "Lístok z kuchyne",
+   "essential": true,
+   "proves": "Kornel žil o H 23:20."
+  },
+  {
+   "id": "C11",
+   "round": 3,
+   "title": "Zápisnica z tomboly",
+   "essential": true,
+   "proves": "Č. 27 vyžrebované o H 23:14, žreboval Blaho."
+  },
+  {
+   "id": "C12",
+   "round": 3,
+   "title": "Výpoveď chyžnej Betky",
+   "essential": true,
+   "proves": "Vo fajčiarskom salóniku sa o H 23:30 svietilo, ale nikoho tam nevidela: vrahovo alibi nemá svedka.",
+   "red_herring_for": [
+    "sivon"
+   ]
+  },
+  {
+   "id": "C13",
+   "round": 3,
+   "title": "Výpoveď kuchárky Apolónie",
+   "essential": true,
+   "proves": "Juraj bol o H 23:45 v zamestnaneckej izbe. Na H 23:35 svedka nemá.",
+   "red_herring_for": [
+    "sivon"
+   ]
+  },
+  {
+   "id": "E3",
+   "round": 3,
+   "title": "Ohňostroj v doline (číta sa nahlas)",
+   "essential": true,
+   "proves": "Skutočná polnoc nastala o H 00:30."
+  }
+ ],
+ "scene_changes_when_absent": {
+  "lola": "Hrá ako výpoveď na karte; salón ju videl celý čas.",
+  "drobna": "Hrá ako výpoveď na karte; salón ju videl celý čas."
+ }
 }

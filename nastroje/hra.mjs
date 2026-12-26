@@ -15,14 +15,14 @@ const sub = (k, i) => F(`${k}-${i}.txt`);
 const moj = KROKY.findIndex(k => !fs.existsSync(sub(k, kto)));
 const zoz = (a) => a.map(x => '- ' + x).join('\n');
 function brozura() {
-  return `VAŠA BROŽÚRA (vidíte ju len vy)\nSte: ${ja.meno}, ${ja.rola}, ${ja.vek}\n${ja.kto}\nTAJOMSTVO: ${ja.tajomstvo}\nPREČO VÁS BUDÚ PODOZRIEVAŤ: ${ja.podozrenie}\nCIELE:\n${zoz(ja.ciele.map(([t, b]) => `${t} (${b} b.)`))}\nKOHO POZNÁTE:\n${zoz(ja.vztahy.map(([i, t]) => `${meno(i)}: ${t}`))}\nVÁŠ VEČER:\n${zoz(ja.vecer.map(([h, , t]) => `${h} – ${t}`))}`;
+  return `VAŠA BROŽÚRA (vidíte ju len vy)\nSte: ${ja.meno}, ${ja.rola}, ${ja.vek}\n${ja.kto}\nTAJOMSTVO: ${ja.tajomstvo}\nPREČO VÁS BUDÚ PODOZRIEVAŤ: ${ja.podozrenie}\nCIELE:\n${zoz(ja.ciele.map(([t, b]) => `${t} (${b} b.)`))}\nKOHO POZNÁTE:\n${zoz(ja.vztahy.map(([i, t]) => `${meno(i)}: ${t}`))}\nVÁŠ VEČER (časy podľa hodín v hoteli, inak ich nikto z hostí nepozná):\n${zoz(ja.vecer.map(([h, , t]) => `${h} – ${t}`))}`;
 }
 function kolo(n) {
   const k = ja.kola[n];
   let s = `=== ${n}. KOLO ===\nHostiteľ číta: ${uvod['kolo' + n]}\n`;
   s += `\nSPOLOČNÉ INDÍCIE (vidia všetci):\n` + stopy.filter(x => x.kolo === n).map(x => `[${x.titul}]\n${x.alt ? '(' + x.alt + ')\n' : ''}${naText(x.html)}`).join('\n\n');
   if (n === 1) for (const i of Object.keys(vypovede)) if (!hraju.includes(i)) s += `\n\n[${vypovede[i].titul}]\n${naText(vypovede[i].text)}\n${vypovede[i].pozn}`;
-  s += `\n\nVAŠA STRANA NA ${n}. KOLO (vidíte ju len vy)\nVIETE:\n${zoz(k.viete)}\nUROBTE: ${k.urobte}\nPOZOR: ${k.skryte}\nOPÝTAJTE SA:\n${zoz(k.opytajte)}`;
+  s += `\n\nVAŠA STRANA NA ${n}. KOLO (vidíte ju len vy)\nVIETE:\n${zoz(k.viete)}\nUROBTE: ${k.urobte}\nDRŽTE V TAJNOSTI: ${k.skryte}\nOPÝTAJTE SA:\n${zoz(k.opytajte)}`;
   return s;
 }
 const prepis = (k) => hraju.map(i => `** ${meno(i)}: ${fs.readFileSync(sub(k, i), 'utf8').trim()}`).join('\n\n');
@@ -43,7 +43,7 @@ if (moj > 0) {
   while (!hraju.every(i => fs.existsSync(sub(p, i)))) { if (Date.now() - t0 > 540e3) { console.log('Ostatní ešte píšu. Zavolajte „dalej“ znova.'); process.exit(); } await new Promise(r => setTimeout(r, 1500)); }
 }
 const k = KROKY[moj]; let out = '';
-if (moj === 0) out += `${uvod.prichod}\n\n${uvod.vecer}\n\n${uvod.polnoc}\n\nPRAVIDLÁ: Vrah je presne jeden a konal sám. O vražde smie klamať len vrah. Ostatní nesmú tvrdiť nepravdu o tom, kde boli a čo videli, ale smú odmietnuť odpoveď alebo sa vyhnúť. V 3. kole musia všetci okrem vraha na priamu otázku, kde boli, odpovedať pravdivo. Kto nehrá, nie je vrah. Hrajú: ${hraju.map(meno).join(', ')}.\n\n${brozura()}\n\n`;
+if (moj === 0) out += `${uvod.prichod}\n\n${uvod.vecer}\n\n${uvod.polnoc}\n\nPRAVIDLÁ: Vrah je presne jeden a konal sám. O vražde a o tom, čo s ňou súvisí, smie klamať len vrah. Ostatní nesmú tvrdiť nepravdu o tom, kde boli a čo videli, ale smú odmietnuť odpoveď alebo sa vyhnúť. V 3. kole musia všetci okrem vraha na priamu otázku, kde boli, odpovedať pravdivo. Kto nehrá, nie je vrah. Hrajú: ${hraju.map(meno).join(', ')}.\n\n${brozura()}\n\n`;
 else out += `--- ČO POVEDALI OSTATNÍ ---\n${bezSuk(prepis(KROKY[moj - 1]))}\n\n`;
 if (k.endsWith('a')) out += kolo(+k[0]) + '\n\n';
 out += `>>> VÁŠ KROK (${moj + 1}/${KROKY.length}): ${POKYN[k === 'hlas' ? 'h' : k[1]]}`;

@@ -38,7 +38,7 @@ test('brožúry súhlasia s facts.json: každý záznam večera má rovnaké mie
 
 test('všetky časy spomenuté v brožúrach a indíciách existujú v príbehu', () => {
   const zname = new Set(facts.timeline.flatMap(e => [e.H, e.until_H]).filter(Boolean));
-  ['23:03', '23:35', '11:05', '23:06', '23:10', '23:14', '23:25', '20:00', '21:30', '22:15', '00:10', '00:20'].forEach(t => zname.add(t));
+  ['23:03', '23:35', '11:05', '23:06', '22:30', '23:10', '23:14', '23:25', '20:00', '21:30', '22:15', '00:10', '00:20'].forEach(t => zname.add(t));
   const vsetko = text(postavy) + stopy.map(s => naText(s.html) + (s.alt ?? '')).join(' ') + text(uvod) + text(vypovede) + text(riesenie);
   for (const t of vsetko.match(/\b\d\d:\d\d\b/g)) assert.ok(zname.has(t), 'neznámy čas ' + t);
 });
@@ -79,14 +79,14 @@ test('nepovinné postavy nenesú nenahraditeľnú informáciu', () => {
   const okno = [min(facts.murder.H) - 5, min(facts.murder.H) + 5];
   for (const id of povinne.filter(i => i !== v)) {
     const e = facts.timeline.find(e => e.who.includes(id) && min(e.H) <= okno[0] && min(e.until_H ?? e.H) >= okno[1]);
-    assert.ok(e.npc || e.who.some(w => w !== id && povinne.includes(w)), id);
+    assert.ok(e.npc || e.proof || e.who.some(w => w !== id && povinne.includes(w)), id);
   }
 });
 
 // ---- Riešiteľ: ktorí podozriví zostanú pri danom posune hodín? ----
 const kryty = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H - 5 && min(e.until_H ?? e.H) >= H + 5 && e.where !== 'kancelaria'
-  && (e.npc || e.who.some(w => w !== id && hraju.includes(w))));
-const krytyTombola = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H && min(e.until_H ?? e.H) >= H && (e.npc || e.who.some(w => w !== id && hraju.includes(w))));
+  && (e.npc || e.proof || e.who.some(w => w !== id && hraju.includes(w))));
+const krytyTombola = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H && min(e.until_H ?? e.H) >= H && (e.npc || e.proof || e.who.some(w => w !== id && hraju.includes(w))));
 const kandidati = (posun, hraju) => { const H = min(facts.clock.victim_watch.stopped_at) + posun; return ids.filter(id => posun ? !kryty(id, H, hraju) : !krytyTombola(id, H, hraju)); };
 
 test('posun hodín: s dôkazmi 3. kola je možný len jeden', () => {
@@ -114,6 +114,14 @@ for (const hraju of zostavy) {
     assert.ok(k.size >= 4, 'počet ' + k.size);
   });
 }
+
+test('svedok bez svedka: dôkaz pravdivosti je v hre a sedí s programom rozhlasu', () => {
+  const e = facts.timeline.find(e => e.proof); const id = e.who[0];
+  const pr = naText(stopy.find(s => s.id === 'C9').html).split('\n');
+  const co = (t) => pr.find(r => r.trim().startsWith(t));
+  assert.ok(/Humoresk/.test(co(e.T)), 'v skutočnom čase'); assert.ok(!/Humoresk/.test(co(e.H)), 'v hotelovom čase iné');
+  assert.ok(/Humoresk/.test(postavy.find(p => p.id === id).kola[2].viete.join(' ')));
+});
 
 test('vrahovo falošné alibi vyvracia nezávislá indícia a jeho skutočné miesto je miesto činu', () => {
   const l = facts.lies.find(l => l.about === 'murder');

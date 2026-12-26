@@ -6,5 +6,8 @@
   "scripts": {
     "build": "node nastroje/build.mjs",
     "test": "node --test testy/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
   }
 }
