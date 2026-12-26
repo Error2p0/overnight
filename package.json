@@ -1,0 +1,10 @@
+{
+  "name": "murder-mystery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node nastroje/build.mjs",
+    "test": "node --test testy/*.test.mjs"
+  }
+}

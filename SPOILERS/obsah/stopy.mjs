@@ -1,0 +1,82 @@
+// SPOILERY. Indície: html na tlač, alt = slovný opis kresby pre textovú verziu.
+const W=(s)=>`<div class="stroj">${s}</div>`;
+export const stopy = [
+{ id:'C1', kolo:1, titul:'Náčrt kancelárie', styl:'papier',
+  alt:'Pôdorys kancelárie na poschodí. Dvoje dvere: jedny na hlavné schodisko, druhé na zadné schodisko. Pri okne trezor (zamknutý). Uprostred písací stôl. Telo leží medzi stolom a krbom, v krbe ešte tlie papier. Pri tele leží bronzová soška kamzíka. Na stenách sú len obrazy, nijaké hodiny.',
+  html:`<svg viewBox="0 0 420 250" class="kresba">
+  <rect x="20" y="15" width="380" height="215" fill="none" stroke="#000" stroke-width="5"/>
+  <g fill="#fff" stroke="#fff" stroke-width="7"><line x1="60" y1="230" x2="105" y2="230"/><line x1="20" y1="160" x2="20" y2="200"/><line x1="180" y1="15" x2="250" y2="15"/></g>
+  <g fill="none" stroke="#000"><path d="M60 230 v-45 a45 45 0 0 1 45 45"/><path d="M20 160 h40 a40 40 0 0 1 -40 40"/><path d="M180 12h70M180 18h70" stroke-width="1.5"/></g>
+  <rect x="265" y="22" width="48" height="36" fill="#ddd" stroke="#000" stroke-width="1.6"/><circle cx="289" cy="40" r="7" fill="#fff" stroke="#000"/>
+  <rect x="150" y="75" width="105" height="48" fill="#eee" stroke="#000" stroke-width="1.6"/><rect x="185" y="83" width="34" height="24" fill="#fff" stroke="#000"/><circle cx="202" cy="60" r="11" fill="#fff" stroke="#000"/>
+  <path d="M400 95h-26v75h26" fill="#bbb" stroke="#000" stroke-width="1.6"/><path d="M382 150q-6-14 3-24q0 9 6 12q4 8-2 12z" fill="#fff" stroke="#000"/>
+  <g transform="translate(300 150) rotate(-18)" fill="#fff" stroke="#000" stroke-width="2"><circle cx="-46" cy="0" r="10"/><path d="M-36-11h44l38-5v9l-38 5 38 6v9l-40-3h-42z"/><path d="M-20-11l14-20M-22 11l-16 18"/></g>
+  <path d="M232 178l6-16 5 6 14 0 4-7 3 9-4 14h-3l-1-9h-14l-3 9h-4z" fill="#000"/>
+  <g font-family="Josefin Sans" font-size="11"><text x="112" y="222">k hlavnému schodisku</text><text x="66" y="172">k zadnému</text><text x="66" y="185">schodisku</text><text x="196" y="31">okno</text><text x="318" y="38">trezor</text><text x="318" y="51">(zamknutý)</text><text x="156" y="137">písací stôl</text><text x="340" y="88">krb, tlie</text><text x="346" y="186">papier</text><text x="215" y="198">soška kamzíka</text><text x="282" y="206">telo</text><text x="34" y="40">na stenách len</text><text x="34" y="53">obrazy, žiadne</text><text x="34" y="66">hodiny</text></g></svg>
+  <p>Kancelária je na poschodí. Riaditeľ leží medzi stolom a krbom. Niekto ho udrel zozadu bronzovou soškou kamzíka, ktorá stála na stole. Nič iné nie je rozbité, len jeho vreckové hodinky. Do kancelárie sa dá prísť hlavným aj zadným schodiskom.</p>` },
+{ id:'C2', kolo:1, titul:'Vreckové hodinky', styl:'papier',
+  alt:'Kresba vreckových hodiniek s prasknutým sklom. Ručičky stoja na 11:05.',
+  html:`<svg viewBox="0 0 220 235" class="kresba hod"><circle cx="110" cy="22" r="14" fill="none" stroke="#000" stroke-width="4"/><rect x="102" y="34" width="16" height="14" fill="#000"/><circle cx="110" cy="138" r="90" fill="#fff" stroke="#000" stroke-width="6"/><circle cx="110" cy="138" r="80" fill="none" stroke="#000"/>
+  ${Array.from({length:60},(_,i)=>{const a=i*Math.PI/30,r=i%5?75:70;return `<line x1="${(110+79*Math.sin(a)).toFixed(1)}" y1="${(138-79*Math.cos(a)).toFixed(1)}" x2="${(110+r*Math.sin(a)).toFixed(1)}" y2="${(138-r*Math.cos(a)).toFixed(1)}" stroke="#000" stroke-width="${i%5?1:2.5}"/>`}).join('')}
+  ${Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return `<text x="${(110+58*Math.sin(a)).toFixed(1)}" y="${(144-58*Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="16" font-family="EB Garamond">${i+1}</text>`}).join('')}
+  <line x1="110" y1="138" x2="${(110+38*Math.sin((11+5/60)*Math.PI/6)).toFixed(1)}" y2="${(138-38*Math.cos((11+5/60)*Math.PI/6)).toFixed(1)}" stroke="#000" stroke-width="6" stroke-linecap="round"/><line x1="110" y1="138" x2="${(110+64*Math.sin(Math.PI/6)).toFixed(1)}" y2="${(138-64*Math.cos(Math.PI/6)).toFixed(1)}" stroke="#000" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="138" r="5"/>
+  <path d="M160 92l-22 14 6 12-24 8M138 106l-12-22M144 118l22 14" fill="none" stroke="#000" stroke-width="1.2"/></svg>
+  <p>Hodinky sa rozbili pri páde a zastali o <b>23:05</b>.</p><p>Kornel na ne nedal dopustiť. Každé poludnie si ich nastavoval podľa signálu zo železničnej stanice a chválil sa, že idú presnejšie než Praha.</p>` },
+{ id:'C3', kolo:1, titul:'Dohoda o kúpe', styl:'uradny',
+  html:W(`<h4>DOHODA O KÚPE HOTELA</h4><p>uzavretá 14. novembra 1927 medzi</p><p>predávajúcim: <b>Kornel Hradný</b><br>kupujúcou: <b>Margita Kardošová</b></p><p>1. Kupujúca zložila zálohu <b>200 000 Kč</b>. Zálohu má v úschove notár <b>JUDr. Oskar Blaho</b>. Predávajúcemu ju vydá pri podpise kúpnej zmluvy.</p><p>2. Kupujúca zaplatí zvyšok ceny do <b>polnoci 31. decembra 1927</b>.</p><p>3. Ak termín nedodrží, dohoda zaniká a záloha pripadne predávajúcemu.</p>`)+`<p class="ruka">Predĺžiť? Nie! K. H.</p>` },
+{ id:'C4', kolo:1, titul:'Program večera', styl:'ozdobny',
+  html:`<h4 class="deco">Silvester 1927</h4><p class="stred">Vážení hostia, hodinky odovzdajte pri vchode.<br>Dnes nás bude viesť len čas nášho hotela.</p><table class="program"><tr><td>19:30</td><td>Slávnostná večera</td></tr><tr><td>21:30</td><td>Tanec, hrá hotelová kapela</td></tr><tr><td>23:00</td><td>Tombola, žrebuje JUDr. Oskar Blaho, ceny odovzdáva pani Klára Hradná</td></tr><tr><td>23:30</td><td>Vystúpenie: Lola Perlová</td></tr><tr><td>23:50</td><td>Nástup na prípitok</td></tr><tr><td>00:00</td><td>Prípitok a ohňostroj</td></tr></table><p class="ruka">Ohňostroj zrušený, víchrica. F. Z.</p>` },
+
+{ id:'C5', kolo:2, titul:'Obhorený list', styl:'papier spaleny',
+  html:W(`<p>. . . horská úverová ban . . .</p><p>. . . na Vašu žiadosť oznamu . . .<br>. . . že na účte . . . . . . . . .<br>. . . . . . nie je krytá . . . .<br>. . . 200 000 K . . . . . . . . .</p><p>. . . . . . s úctou . . .</p>`)+`<p>Zvyšok listu z krbu v kancelárii. Papier ešte tlel, keď telo našli. Meno majiteľa účtu zhorelo.</p>` },
+{ id:'C6', kolo:2, titul:'List bez podpisu', styl:'papier',
+  html:`<p class="ruka velka">Matej je mŕtvy a Vy budete pripíjať šampanským.<br>Do Nového roka to priznáte pred všetkými.<br>Inak Vám pravdu pripomeniem ja.</p><p>List ležal v zásuvke riaditeľovho stola. Poštová pečiatka je z 23. decembra.</p>` },
+{ id:'C7', kolo:2, titul:'Stolový kalendár', styl:'papier',
+  html:`<div class="kalendar"><h4>31. december, sobota</h4><p class="ruka">T. L. – 12 000! Do piatka, alebo súd.<br>M. K. – nepredlžovať.<br>F. Z. – od januára končí. Dnes akýsi nesvoj.<br>K. – rozvod, povedať jej po sviatkoch.<br>O. B. – po polnoci papiere.<br>J. S. – ten list je od neho?<br>L. P. – dať všetko do poriadku.<br>I. D. – vrátiť zápisník? Nie.</p></div><p>Riaditeľova posledná strana v kalendári. Vedľa neho stála prázdna šálka od kávy.</p>` },
+{ id:'C8', kolo:2, titul:'Ústrižok z tomboly', styl:'papier',
+  alt:'Malý ústrižok s perforáciou naľavo: „TOMBOLA Silvester 1927 – ÚSTRIŽOK DO BUBNA – číslo 27“.',
+  html:`<div class="ustrizok"><div>TOMBOLA · Silvester 1927</div><div class="cislo">27</div><div>ÚSTRIŽOK DO BUBNA</div></div><p>Ležal na koberci <b>pod telom</b>.</p><p>Každý lístok do tomboly mal dve časti. Lístok si nechal hosť. Ústrižok s rovnakým číslom išiel do bubna, z ktorého sa žrebovalo.</p>` },
+{ id:'C9', kolo:2, titul:'Program rozhlasu', styl:'noviny',
+  html:`<h4 class="noviny">ROZHLAS · sobota 31. decembra</h4><table class="program"><tr><td>20:00</td><td>Veselý silvestrovský večer</td></tr><tr><td>21:30</td><td>Tanečná hudba z Prahy</td></tr><tr><td>22:15</td><td>Prehľad roka, správy</td></tr><tr><td>22:30</td><td>Dychová hudba</td></tr><tr><td>23:00</td><td>A. Dvořák: Humoreska, potom husľové skladby</td></tr><tr><td>23:30</td><td>Operetné melódie</td></tr><tr><td>00:00</td><td>Zvony a novoročný pozdrav</td></tr></table><p>Vystrihnuté z novín, ktoré ležali v salóne.</p>` },
+
+{ id:'C10', kolo:3, titul:'Lístok z kuchyne', styl:'papier uzky',
+  html:W(`<h4>KUCHYŇA · objednávka</h4><p>1 × čierna káva, bez cukru<br>Kam: <b>kancelária, p. riaditeľ</b><br>Doručené: <b>23:20</b> <small>(kuchynské hodiny)</small></p>`)+`<p class="ruka">Ďakujem. K. Hradný</p><p>Pri doručení sa vždy podpisuje ten, kto si objednal.</p>` },
+{ id:'C11', kolo:3, titul:'Zápisnica z tomboly', styl:'uradny',
+  html:W(`<h4>ZÁPISNICA O ŽREBOVANÍ</h4><p>Čas podľa hodín v salóne.</p><table class="program"><tr><td>23:03</td><td>č. 14 – fľaša likéru, izba 6</td></tr><tr><td>23:06</td><td>č. 8 – rukavice, izba 2</td></tr><tr><td>23:10</td><td>č. 31 – lyže, izba 11</td></tr><tr><td>23:14</td><td>č. 27 – hlavná cena, nikto sa neprihlásil</td></tr></table><p>Žreboval: JUDr. O. Blaho. Ústrižky priložené: 14, 8, 31.</p>`) },
+{ id:'C12', kolo:3, titul:'Výpoveď chyžnej Betky', styl:'papier',
+  html:`<p class="uvodzovky">„O 23:20 som zaniesla pánu riaditeľovi kávu. Potom som išla rovno do fajčiarskeho salónika. Niekto tam rozlial červené víno na koberec. Drhla som ho od 23:25 a skončila som až tesne pred prípitkom, o 23:50. Celý ten čas som tam bola sama, aspoň som mala pokoj.“</p><p class="podpis">Alžbeta, chyžná</p>` },
+{ id:'C13', kolo:3, titul:'Výpoveď kuchárky Apolónie', styl:'papier',
+  html:`<p class="uvodzovky">„O pol dvanástej som niesla Jurovi Sivoňovi čaj do zamestnaneckej izby. Premrznutý bol ako cencúľ. Hralo rádio a zostala som s ním na kus reči, kým nás o 23:50 nezavolali hore na prípitok.“</p><p class="podpis">Apolónia, kuchárka</p>` },
+{ id:'C14', kolo:3, titul:'Odpis listu z banky', styl:'uradny',
+  html:W(`<p>Podhorská úverová banka<br>28. decembra 1927</p><p>Vážený pán Hradný,</p><p>na Vašu žiadosť oznamujeme, že na účte notárskej úschovy, kam mala byť uložená záloha <b>200 000 Kč</b>, dnes nie sú nijaké peniaze. Celá suma bola vybraná 3. decembra. Záloha teda nie je krytá.</p><p>S úctou, riaditeľstvo</p>`)+`<p>Odpis prišiel spolu s hotelovou poštou. Na recepcii ho dosiaľ nikto neotvoril.</p>` }
+];
+export const uvod = {
+  prichod:`Vitajte v horskom hoteli Vdovin štít. Je sobota 31. decembra 1927. Vonku zúri víchrica, cesta do údolia je zaviata a najbližší vlak pôjde až zajtra. Pri vchode ste podľa hotelového zvyku odovzdali hodinky do striebornej misy. Riaditeľ Kornel Hradný ju zamkol do trezora a zasmial sa: „Dnes platí len čas môjho hotela!“ Vlastné zlaté hodinky si však nechal, tie nedá z ruky nikdy.`,
+  vecer:`Po večeri, okolo deviatej, na chvíľu zablikali svetlá. Víchrica, povedali si všetci a tancovalo sa ďalej. O desiatej odišiel riaditeľ do svojej kancelárie na poschodí, vraj ešte musí dokončiť papiere. O jedenástej bola v salóne tombola, o pol dvanástej spievala Lola Perlová.`,
+  polnoc:`Hodiny v salóne odbili polnoc. Pripili ste si, objímali ste sa, len riaditeľ neprišiel. O päť minút išli po neho recepčný Florián a doktor Lipták. Našli ho v kancelárii. Bol mŕtvy a nebola to nehoda.\n\nTelefón nefunguje. Polícia príde najskôr ráno. A vrah je medzi vami.`,
+  kolo1:`Hodiny v salóne ukazujú 00:10. Všetci sedíte pri jednom stole. Otvorte si brožúru na strane „Kto ste“.`,
+  kolo2:`Hodiny v salóne ukazujú 00:20. Doktor a Florián sa vrátili do kancelárie a prezreli ju dôkladnejšie. Na stôl položili, čo našli.`,
+  kolo3:`Hodiny v salóne ukazujú 00:30. Víchrica zrazu utíchla a mraky sa roztrhli. Pozriete sa z okna. Hlboko v doline práve v tejto chvíli vyletel prvý ohňostroj. Potom druhý, tretí, celé údolie svieti. A zdola počuť zvony zo všetkých kostolov naraz.\n\nZa dverami medzitým čaká personál. Priniesli papiere a chcú niečo povedať.`
+};
+export const vypovede = {
+  lola:{ titul:'Výpoveď Loly Perlovej', text:`„Od začiatku tomboly až do prípitku som bola v salóne. Najprv som spievala medzi ťahmi, od 23:30 do 23:50 som mala veľké vystúpenie. Videl ma celý salón. Kornel mi dlhoval gážu, ale o život by som ho nepripravila.“`, pozn:'Kapela aj hostia zo salóna jej slová potvrdzujú. Lola nie je vrah. Išla si ľahnúť a do hry už nezasiahne.' },
+  drobna:{ titul:'Výpoveď Ireny Drobnej', text:`„Počas tomboly som vyvolávala fotografie v tmavej komore. Potom som od 23:30 do 23:50 sedela v prvom rade a počúvala Lolu Perlovú. Predtým, o 22:30, som na chodbe videla pani Kláru s kufrom.“`, pozn:'Hostia pri vedľajšom stole potvrdzujú, že od 23:30 sedela v prvom rade. Irena nie je vrah. Išla si ľahnúť a do hry už nezasiahne.' }
+};
+export const riesenie = {
+  vrah:'JUDr. Oskar Blaho, notár',
+  nahlas:[
+   `Celý večer ste sa pýtali, kde kto bol o 23:05. Lenže to bola nesprávna otázka.`,
+   `Kornelove hodinky šli presne. Nešli presne hodiny hotela. O deviatej, keď zablikali svetlá, ich Florián posunul o pol hodiny dopredu. Chcel, aby kúpna dohoda prepadla skôr. Preto v doline oslavovali polnoc, až keď hotel ukazoval 00:30. Preto znela v rozhlase Humoreska o pol dvanástej, hoci bola v programe o jedenástej. A preto sa doktorovi zdalo telo priveľmi teplé.`,
+   `Keď Kornelove hodinky zastali o 23:05, hodiny v hoteli ukazovali 23:35. O 23:20 ešte podpisoval kávu. A pod jeho telom ležal ústrižok číslo 27, ktorý vytiahli z bubna až o 23:14.`,
+   `Kto teda nemá svedka o 23:35? Klára a doktor boli spolu v knižnici. Margita s Floriánom na recepcii. Juraj pil s kuchárkou čaj. Lola spievala a Irena ju počúvala z prvého radu.`,
+   `Zostáva jediný človek. Tvrdil, že písal príhovor vo fajčiarskom salóniku. Tam však od 23:25 drhla koberec Betka a nikoho nevidela. Ústrižky z tomboly si odkladal do vrecka vesty a číslo 27 v zápisnici chýba. A peniaze, ktoré mal strážiť, zmizli z účtu 3. decembra.`,
+   `Kornela Hradného zabil jeho priateľ a notár Oskar Blaho. Zálohu prehral na burze. Kornel to vedel a po polnoci chcel vidieť peniaze. O hodinách Blaho nič netušil. Falošné alibi dostal darom, a preto sa ho tak ochotne držal.`,
+   `Ráno polícia otvorila trezor. V striebornej mise tikali hodinky všetkých hostí. Každé ukazovali o pol hodiny menej než hodiny na stene.` ],
+  kroky:[
+   ['Hotelové hodiny idú o 30 minút dopredu.','Ohňostroj o 00:30, Program rozhlasu a Jurajova Humoreska, teplota tela, Floriánovo priznanie.'],
+   ['Vražda sa stala o 23:35 hotelového času.','Hodinky obete idú podľa stanice, v kancelárii hotelové hodiny nie sú. Lístok z kuchyne o 23:20 a ústrižok č. 27 z 23:14 to potvrdzujú.'],
+   ['O 23:35 majú svedka všetci okrem jedného.','Klára + doktor, Margita + Florián, Juraj + kuchárka, Lola + Irena + salón.'],
+   ['Oskar Blaho klame o fajčiarskom salóniku.','Výpoveď chyžnej Betky.'],
+   ['Ústrižok č. 27 mohol stratiť len on.','Zápisnica z tomboly, Klára videla, kam ústrižky odkladal.'],
+   ['Mal dôvod.','Dohoda o kúpe, Obhorený list, Odpis listu z banky.'] ]
+};
