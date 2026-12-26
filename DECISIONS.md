@@ -7,3 +7,5 @@
 - PDFs are made from HTML by Chromium (Playwright); fonts are bundled in `assets/fonts` (SIL OFL).
 - Tests never print names from the story.
 - Playtests: one agent per guest, talking through `nastroje/hra.mjs`, which hands each agent only its own material and the shared table.
+- Playtest result depends on who plays: strong reasoners solved every game (59 of 59 votes in games 1–11), a lighter model solved none without hints (0 of 12 in games 12–13), a mixed table 2 of 5. I tuned for a mixed human group and added three graded hint cards instead of making the puzzle easier for everyone.
+- The clue set shrank from 14 to 11 cards during tuning; simpler to print and easier to follow.
