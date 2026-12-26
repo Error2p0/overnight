@@ -24,7 +24,7 @@ p{margin:0 0 2mm}ul,ol{margin:0 0 2mm 5mm}li{margin:0 0 1.1mm}
 small{font-size:9.5pt}
 .a4{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
 .a4l{width:297mm;height:210mm;position:relative;overflow:hidden;break-after:page;display:flex}
-.a5{width:148.5mm;height:210mm;position:relative;overflow:hidden;padding:13mm 14mm 14mm}
+.a5{font-size:13.6pt;width:148.5mm;height:210mm;position:relative;overflow:hidden;padding:13mm 14mm 14mm}
 .a4>.in{padding:17mm 18mm 16mm;height:100%}
 .ram{position:absolute;inset:6mm;border:1.1pt solid #000;pointer-events:none}
 .ram:before{content:'';position:absolute;inset:1.1mm;border:.4pt solid #000}
@@ -39,7 +39,7 @@ table{border-collapse:collapse;width:100%}
 .mriezka td,.mriezka th{border:.5pt solid #000;height:9.6mm;padding:1mm;font-size:9.5pt;text-align:left;font-weight:400}.mriezka th{font:600 8.5pt/1.15 'Josefin Sans';background:#eee}
 .stroj{font:11.3pt/1.42 'Courier Prime',monospace}.stroj h4{font-size:12pt;margin-bottom:3mm;text-align:center}.stroj small{font-size:9.5pt}
 .ruka{font:500 16pt/1.25 'Caveat',cursive}.velka{font-size:20pt;margin-bottom:6mm}
-.indicia{width:148.5mm;height:210mm;padding:12mm 13mm;position:relative;overflow:hidden}
+.indicia{font-size:13.6pt;width:148.5mm;height:210mm;padding:12mm 13mm;position:relative;overflow:hidden}
 .indicia .hl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.6pt solid #000;padding-bottom:1.6mm;margin-bottom:4.5mm}
 .indicia .hl h2{font-size:17pt}.indicia .hl span{font:600 9.5pt 'Josefin Sans'}
 .telo-i{border:.5pt solid #777;padding:6mm 7mm}
@@ -84,7 +84,7 @@ function brozura(p) {
   const s = [];
   s.push(`<div class="obal">${hotel(86)}<h1>${p.meno}</h1><p class="rola">${p.rola}</p>${linka}<p>Silvester 1927<br>Hotel Vdovin štít</p><div class="stop">Tajné. Číta len hráč tejto postavy.<br>Otvorte, až keď hostiteľ povie.</div></div><div class="ram"></div>`);
   s.push(`<h2 style="font-size:19pt">Kto ste</h2>${linka}<p><b>${p.meno}</b>, ${p.rola}, ${p.vek} rokov.</p><p>${p.kto}</p><h3>Vaše tajomstvo</h3><div class="karta">${p.tajomstvo}</div><h3>Prečo vás budú podozrievať</h3><p>${p.podozrenie}</p><h3>Vaše ciele</h3>${zoz(p.ciele.map(([t, b]) => `${t} <b>(${b} ${b === 1 ? 'bod' : 'body'})</b>`))}`);
-  s.push(`<h2 style="font-size:19pt">Váš večer</h2>${linka}<p>Časy sú také, aké ste videli na hodinách v hoteli.</p><table class="cas">${p.vecer.map(([h, , t]) => `<tr><td>${h}</td><td>${t}</td></tr>`).join('')}</table><h3>Koho poznáte</h3><div style="font-size:11.4pt;line-height:1.28">${p.vztahy.map(([i, t]) => `<p style="margin-bottom:1.1mm"><b>${P[i].kratko}.</b> ${t}</p>`).join('')}</div>`);
+  s.push(`<h2 style="font-size:19pt">Váš večer</h2>${linka}<p>Časy sú také, aké ste videli na hodinách v hoteli.</p><table class="cas">${p.vecer.map(([h, , t]) => `<tr><td>${h}</td><td>${t}</td></tr>`).join('')}</table><h3>Koho poznáte</h3><div style="font-size:12.4pt;line-height:1.28">${p.vztahy.map(([i, t]) => `<p style="margin-bottom:1.1mm"><b>${P[i].kratko}.</b> ${t}</p>`).join('')}</div>`);
   for (const n of [1, 2, 3]) {
     const k = p.kola[n];
     s.push(`<h2 style="font-size:19pt">${n}. kolo</h2>${linka}<h3>Viete</h3>${zoz(k.viete)}<h3>Urobte</h3><div class="karta">${k.urobte}</div><h3>Držte v tajnosti</h3><p>${k.skryte}</p><h3>Opýtajte sa</h3>${zoz(k.opytajte)}<div class="stop">${n < 3 ? `STOP. Ďalej čítajte až v ${n + 1}. kole.` : 'Toto je posledné kolo. Potom sa hlasuje.'}</div>`);
@@ -112,7 +112,7 @@ const indicie = [1, 2, 3].map(n => { const k = stopy.filter(s => s.kolo === n); 
 const ries = `<div class="a4"><div class="ram"></div><div class="obal" style="padding:0 30mm">${hotel(110)}<h1 style="margin-top:12mm">Riešenie</h1>${linka}<div class="stop" style="font-size:15pt;padding:6mm">STOP! Otvorte až po hlasovaní.<br>Ďalšie strany prezrádzajú vraha.</div><p style="margin-top:8mm">Vytlačte, nečítajte a vložte do obálky „Riešenie“.</p></div></div>
 <div class="a4"><div class="in"><h1>Čo sa naozaj stalo</h1>${linka}<p class="seda">Čítajte nahlas, pomaly. Po každom odseku urobte krátku prestávku.</p><div style="font-size:12.6pt;line-height:1.36">${riesenie.nahlas.map(t => `<p style="margin-bottom:3.4mm">${t}</p>`).join('')}</div></div></div>
 <div class="a4"><div class="in"><h1>Ako sa na to dalo prísť</h1>${linka}<ol>${riesenie.kroky.map(([a, b]) => `<li style="margin-bottom:2.4mm"><b>${a}</b><br>${b}</li>`).join('')}</ol><h3>Kde kto bol</h3><table class="mriezka"><tr><th>Meno</th><th>Keď hotel ukazoval 23:05</th><th>Keď hotel ukazoval 23:35 (čas vraždy)</th></tr>${[
-  ['Klára', 'tombola, na pódiu', 'knižnica, s doktorom'], ['doktor Lipták', 'ambulancia, sám', 'knižnica, s Klárou'], ['Margita', 'telefónna búdka, sama', 'recepcia, s Floriánom'], ['Florián', 'kotolňa, sám', 'recepcia, s Margitou'], ['Juraj', 'terasa, sám', 'zamestnanecká izba, sám pri rozhlase'], ['Oskar Blaho', 'tombola, na pódiu', '<b>kancelária</b>'], ['Lola', 'tombola, na pódiu', 'salón, na pódiu'], ['Irena', 'tmavá komora, sama', 'salón, prvý rad']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div></div><div class="a4"><div class="in"><h1>Tajomstvá ostatných</h1>${linka}<p>${postavy.filter(p => p.id !== 'blaho').map(p => `<b>${p.kratko}:</b> ${p.tajomstvo}`).join('<br>')}</p></div></div>`;
+  ['Klára', 'tombola, na pódiu', 'knižnica, sama'], ['doktor Lipták', 'ambulancia, sám', 'recepcia, s Floriánom a Margitou'], ['Margita', 'telefónna búdka, sama', 'recepcia, s Floriánom a doktorom'], ['Florián', 'kotolňa, sám', 'recepcia, s Margitou a doktorom'], ['Juraj', 'terasa, sám', 'zamestnanecká izba, sám pri rozhlase'], ['Oskar Blaho', 'tombola, na pódiu', '<b>kancelária</b>'], ['Lola', 'tombola, na pódiu', 'salón, na pódiu'], ['Irena', 'tmavá komora, sama', 'salón, prvý rad']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div></div><div class="a4"><div class="in"><h1>Tajomstvá ostatných</h1>${linka}<p>${postavy.filter(p => p.id !== 'blaho').map(p => `<b>${p.kratko}:</b> ${p.tajomstvo}`).join('<br>')}</p></div></div>`;
 
 // --- bezpečné tlačoviny ---
 const pozvanka = (p) => `<div class="a5" style="padding:15mm 15mm"><div class="ram"></div><div style="text-align:center">${`<div style="display:flex;justify-content:center">${hotel(62)}</div>`}<h1 style="font-size:20pt;margin:4mm 0 1mm">Silvester 1927</h1><p><i>Hotel Vdovin štít vás srdečne pozýva</i></p></div>

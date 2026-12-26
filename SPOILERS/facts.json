@@ -36,10 +36,9 @@
   "kniznica": "Knižnica (poschodie, opačné krídlo)",
   "recepcia": "Recepcia (prízemie, pri schodisku)",
   "buda": "Telefónna búdka (prízemie, vedľa schodiska)",
-  "fajciarsky": "Fajčiarsky salónik (prízemie, za salónom)",
   "terasa": "Terasa (vonku)",
   "zamestnanecka": "Zamestnanecká izba (suterén, rozhlasový prijímač)",
-  "ambulancia": "Ambulancia (poschodie)",
+  "ambulancia": "Ambulancia (prízemie)",
   "kotolna": "Kotolňa a hodinová skriňa (suterén)",
   "komora": "Tmavá komora (suterén)",
   "chodba": "Chodba na poschodí",
@@ -266,8 +265,31 @@
    "npc": "Betka"
   },
   {
+   "H": "23:20",
+   "T": "22:50",
+   "until_H": "23:40",
+   "who": [
+    "klara"
+   ],
+   "where": "kniznica",
+   "what": "Čaká sama na doktora.",
+   "proof": "K6+K6b"
+  },
+  {
    "H": "23:30",
    "T": "23:00",
+   "until_H": "23:40",
+   "who": [
+    "kardosova",
+    "florian",
+    "liptak"
+   ],
+   "where": "recepcia",
+   "what": "Margita podpláca Floriána, doktor donesie kvapky. Počujú kroky hore zadným schodiskom."
+  },
+  {
+   "H": "23:40",
+   "T": "23:10",
    "until_H": "23:50",
    "who": [
     "klara",
@@ -277,15 +299,15 @@
    "what": "Falošné potvrdenie, odpustenie dlhu."
   },
   {
-   "H": "23:30",
-   "T": "23:00",
+   "H": "23:40",
+   "T": "23:10",
    "until_H": "23:50",
    "who": [
     "kardosova",
     "florian"
    ],
    "where": "recepcia",
-   "what": "Margita podpláca Floriána; počujú kroky na zadnom schodisku za stenou."
+   "what": "Počujú, ako niekto zbehol dolu zadným schodiskom."
   },
   {
    "H": "23:30",
@@ -433,6 +455,13 @@
    "proves": "Vrah išiel hore okolo H 23:30."
   },
   {
+   "id": "K6b",
+   "who": "florian",
+   "round": 2,
+   "fact": "Dolu zadným schodiskom niekto zbehol, až keď doktor odišiel z recepcie (po H 23:40).",
+   "proves": "Vrah prišiel zdola a vrátil sa dolu, keď Klára už bola s doktorom v knižnici."
+  },
+  {
    "id": "K7",
    "who": "florian",
    "round": 1,
@@ -503,27 +532,26 @@
    "id": "K16",
    "who": "kardosova",
    "round": 3,
-   "fact": "Účet úschovy jej zariadil notár.",
-   "proves": "K účtu č. 114 mal prístup Blaho."
+   "fact": "Úschovu jej zariadil notár.",
+   "proves": "K peniazom mal prístup Blaho."
   }
  ],
  "lies": [
   {
    "who": "blaho",
    "about": "murder",
-   "claim": "Od 23:30 do 23:45 bol sám vo fajčiarskom salóniku a písal novoročný príhovor.",
-   "claim_place": "fajciarsky",
+   "claim": "Od 23:15 do prípitku sedel v salóne vzadu a počúval Lolu s kapelou.",
+   "claim_place": "salon",
    "truth_place": "kancelaria",
    "refuted_by": [
-    "C12",
-    "C9"
+    "C12"
    ],
-   "note": "Nevyvracia ju priamo jediná indícia, ale vylučovacia metóda: jediný bez svedka aj bez dôkazu znalosti."
+   "note": "Nikto ho v salóne nevidel. Ak spomenie kapelu, prezradí sa: kapela nehrala."
   },
   {
    "who": "blaho",
    "about": "money",
-   "claim": "Záloha je v poriadku na účte.",
+   "claim": "Záloha leží v banke celá.",
    "refuted_by": [
     "C5",
     "C3",
@@ -585,7 +613,7 @@
    "round": 1,
    "title": "Dohoda o kúpe",
    "essential": true,
-   "proves": "Záloha leží na účte úschovy č. 114; dohoda končí o polnoci."
+   "proves": "Záloha je v úschove a vydá sa pri podpise; dohoda končí o polnoci."
   },
   {
    "id": "C4",
@@ -599,7 +627,7 @@
    "round": 2,
    "title": "Obhorený list",
    "essential": true,
-   "proves": "Niekto po vražde pálil list z banky o prázdnom účte č. 1… (č. 114 z C3).",
+   "proves": "Vrah pálil list z banky o chýbajúcich peniazoch.",
    "red_herring_for": [
     "kardosova",
     "liptak"
@@ -634,7 +662,7 @@
    "round": 2,
    "title": "Ústrižok z tomboly",
    "essential": true,
-   "proves": "Vrah bol v kancelárii až po žrebovaní o H 23:14."
+   "proves": "Vražda sa stala až po žrebovaní č. 27 o H 23:14. O osobe nehovorí nič."
   },
   {
    "id": "C9",
@@ -660,12 +688,9 @@
   {
    "id": "C12",
    "round": 3,
-   "title": "Výpoveď chyžnej Betky",
+   "title": "Lístok od kapelníka",
    "essential": true,
-   "proves": "Vo fajčiarskom salóniku sa o H 23:30 svietilo, ale nikoho tam nevidela: vrahovo alibi nemá svedka.",
-   "red_herring_for": [
-    "sivon"
-   ]
+   "proves": "Pri vystúpení o H 23:30 kapela nehrala. Kto ju chválil, v salóne nebol."
   },
   {
    "id": "C13",

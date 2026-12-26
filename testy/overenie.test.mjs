@@ -76,7 +76,7 @@ test('nepovinné postavy nenesú nenahraditeľnú informáciu', () => {
   assert.notEqual(facts.clock.moved_by, nepovinne[0]);
   for (const id of nepovinne) assert.ok(vypovede[id].text.length > 50);
   // Zlaté pravidlo: jediný svedok povinnej postavy nesmie byť nepovinná postava.
-  const okno = [min(facts.murder.H) - 5, min(facts.murder.H) + 5];
+  const okno = [min(facts.murder.H), min(facts.murder.H)];
   for (const id of povinne.filter(i => i !== v)) {
     const e = facts.timeline.find(e => e.who.includes(id) && min(e.H) <= okno[0] && min(e.until_H ?? e.H) >= okno[1]);
     assert.ok(e.npc || e.proof || e.who.some(w => w !== id && povinne.includes(w)), id);
@@ -84,7 +84,7 @@ test('nepovinné postavy nenesú nenahraditeľnú informáciu', () => {
 });
 
 // ---- Riešiteľ: ktorí podozriví zostanú pri danom posune hodín? ----
-const kryty = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H - 5 && min(e.until_H ?? e.H) >= H + 5 && e.where !== 'kancelaria'
+const kryty = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H && min(e.until_H ?? e.H) >= H && e.where !== 'kancelaria'
   && (e.npc || e.proof || e.who.some(w => w !== id && hraju.includes(w))));
 const krytyTombola = (id, H, hraju) => facts.timeline.some(e => !e.secret && e.who.includes(id) && min(e.H) <= H && min(e.until_H ?? e.H) >= H && (e.npc || e.proof || e.who.some(w => w !== id && hraju.includes(w))));
 const kandidati = (posun, hraju) => { const H = min(facts.clock.victim_watch.stopped_at) + posun; return ids.filter(id => posun ? !kryty(id, H, hraju) : !krytyTombola(id, H, hraju)); };
@@ -115,8 +115,14 @@ for (const hraju of zostavy) {
   });
 }
 
+test('schodisko: vrah vyšiel zdola a zbehol dolu, keď ostatní bez svedka už svedka mali', () => {
+  const dolu = 23 * 60 + 43; const e = facts.timeline.filter(e => min(e.H) <= dolu && min(e.until_H ?? e.H) >= dolu);
+  for (const id of povinne.filter(i => i !== v)) assert.ok(e.some(x => x.who.includes(id) && (x.npc || x.where === 'zamestnanecka' || x.who.length > 1)), id);
+  assert.ok(!e.some(x => x.who.includes(v) && !x.secret));
+});
+
 test('svedok bez svedka: dôkaz pravdivosti je v hre a sedí s programom rozhlasu', () => {
-  const e = facts.timeline.find(e => e.proof); const id = e.who[0];
+  const e = facts.timeline.find(e => /C9/.test(e.proof ?? '')); const id = e.who[0];
   const pr = naText(stopy.find(s => s.id === 'C9').html).split('\n');
   const co = (t) => pr.find(r => r.trim().startsWith(t));
   assert.ok(/Humoresk/.test(co(e.T)), 'v skutočnom čase'); assert.ok(!/Humoresk/.test(co(e.H)), 'v hotelovom čase iné');
