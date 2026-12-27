@@ -7,7 +7,7 @@ static void setKey(Config& c, const std::string& kv) {
   if (k == "vals") arr(c.vals, 9); else if (k == "ability") arr(c.ability, 4); else if (k == "abv") arr(c.abv, 5); else if (k == "late") arr(c.late, 18); else if (k == "halves") c.halves = v[0]; else if (k == "nerve") arr(c.nerve, 18); else if (k == "value") arr(c.value, 18); else if (k == "fear") arr(c.fear, 18); else if (k == "fam") arr(c.fam, 18);
   else if (k == "guests") arr(c.guests + 2, 3); else if (k == "seat2") arr(c.seatBonus[2], 2); else if (k == "seat3") arr(c.seatBonus[3], 3); else if (k == "seat4") arr(c.seatBonus[4], 4);
   else if (k == "match") c.match = v[0]; else if (k == "row") c.row = v[0]; else if (k == "rows") arr(c.rowFor + 2, 3); else if (k == "start") c.handStart = v[0]; else if (k == "max") c.handMax = v[0]; else if (k == "draw") c.draw = v[0]; else if (k == "tie") c.tie = v[0];
-  else if (k == "consol") c.consol = v[0]; else if (k == "finisher") c.finisherDraw = v[0]; else if (k == "fammode") c.famMode = v[0]; else if (k == "fampts") c.famPts = v[0]; else if (k == "reshuffles") c.reshuffles = v[0]; else if (k == "equal") c.equalTurns = v[0];
+  else if (k == "consol") c.consol = v[0]; else if (k == "finisher") c.finisherDraw = v[0]; else if (k == "open") c.openMax = v[0]; else if (k == "last") c.lastBonus = v[0]; else if (k == "finpts") c.finisherPts = v[0]; else if (k == "fammode") c.famMode = v[0]; else if (k == "fampts") c.famPts = v[0]; else if (k == "reshuffles") c.reshuffles = v[0]; else if (k == "equal") c.equalTurns = v[0];
   else { fprintf(stderr, "unknown key %s\n", k.c_str()); exit(99); }
 }
 int main(int argc, char** argv) {
@@ -20,6 +20,7 @@ int main(int argc, char** argv) {
     printf("%d players: seats", np); for (int p = 0; p < np; ++p) { double w = 100 * s.win[p] / s.games; printf(" %.1f", w); worst = std::max(worst, std::abs(w - 100.0 / np)); }
     double ll = 100 * s.halfLeadLost / s.halfLeadGames; lead += s.halfLeadLost; leadG += s.halfLeadGames;
     printf(" | turns per player %.1f | avg score %.1f, winner-loser gap %.1f | options %.1f | real choices %.0f%%\n", s.turns / s.games, s.scoreSum / s.games, s.spread / s.games, s.options / s.decisions, 100.0 * s.real / s.decisions);
+    printf("  guests wait %.1f rounds on average, %.1f%% of them 6 rounds or more\n", s.rowSum / s.rowCnt, 100 * s.rowLong / s.rowCnt);
     char b[64]; snprintf(b, 64, "%dp seat: largest gap to fair share", np); check(worst <= 3, b, worst, "<= 3 points"); snprintf(b, 64, "%dp halfway leader loses", np); check(ll >= 30, b, ll, ">= 30 %");
     for (int k = 0; k < 20; ++k) { used[k] += s.cardUsed[k]; won[k] += s.cardWon[k]; }
   }

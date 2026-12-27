@@ -25,6 +25,20 @@ Notes on honesty: step 02b was run after the others, to split a step that had ch
 - `log/final-check.txt`: 20,000 games with a new seed, **all targets pass**.
 - `log/final-check-stronger-bots.txt`: 10,000 games with planners that look twice as deep. Everything passes except one card: the weakest scare card has a win lift just below 0.90 (limit 0.90).
 
+## Guests that wait too long (pass 2)
+
+All three rulebook playtests noticed guests that stay in the row for a long time, so the wait is now measured in every run. A round is one turn of every player.
+
+| Variant (3,000 games each) | 2 players: wait 6+ rounds | 3 players | 4 players | Side effect | Verdict |
+|---|---|---|---|---|---|
+| Rules as printed | 15.9 % | 3.5 % | 2.3 % | – | – |
+| Finishing card counts 1 more when deciding who wins | 16.6 % | 3.3 % | 2.6 % | bigger gap between winner and loser | rejected |
+| First card on a guest may not be a three | 16.0 % | 3.7 % | 2.7 % | seat gap 7.1 with 3 players, fewer choices | rejected |
+| Finisher of a rival's guest draws 1 card | 15.1 % | 3.1 % | 2.2 % | weakest card below 0.90 | rejected |
+| Finisher of a rival's guest scores 1 point | 15.7 % | 3.2 % | 2.2 % | extra bookkeeping | rejected |
+
+None of them shortens the wait noticeably, so the rules stay. The wait is mostly a two-player effect. The rulebook tip about the first card was misleading and now explains how a strong first card locks a guest and how to break it.
+
 ## Tried and not used
 
 - Finisher who hands a guest to a rival draws 1 or 2 cards (idea from a rulebook playtest: a guest with a safe leader can stay in the row for a long time). 3,500 games each: no measurable gain in real choices, seat balance slightly worse. Kept out; the weakness is listed in the README.

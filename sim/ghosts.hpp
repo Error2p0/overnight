@@ -17,6 +17,9 @@ struct Config {
   int tie = 1;                                 // 1 = the ghost who completed the fear wins ties, 0 = the other one
   int consol = 0;                              // 0 none, 1 losers take back their best card, 2 losers draw a card
   int finisherDraw = 0;                        // finisher who does not win draws cards
+  int openMax = 3;                             // highest card allowed as the first card on a guest
+  int lastBonus = 0;                           // the finishing card counts this much more when deciding who takes the guest
+  int finisherPts = 0;                         // finisher who does not win scores points
   int famMode = 1, famPts = 3;                 // 1 = every trio of different families, 2 = most of a family, 3 = growing sets
   int reshuffles = 99;                         // how often the discard pile may be reshuffled
   int equalTurns = 1;                          // end: 1 = finish the round, 0 = at once, 2 = everybody else gets one more turn
@@ -43,7 +46,8 @@ struct Ghosts {
   static inline Config cfg;
   int8_t np, cur = 0, rowN, gd = 0, dn = 0, xn = 0, shuffles = 0; bool last = false, fin = false; int8_t extra = 0, more = -1;
   int8_t gdeck[18], row[5], deck[36], disc[36], hand[4][12], hn[4]{}, pileC[5][4][12], pileN[5][4]{}, fearSum[5][4]{}, pts[4]{}, famc[4][3]{}, took[4]{}; int16_t turnNo = 0;
-  uint16_t playedKind[4][20]{};
+  uint16_t playedKind[4][20]{}; int16_t born[5]{}, waitSum = 0, waitCnt = 0, waitLong = 0;
+  void leaves(int s) { int w = turnNo + 1 - born[s]; waitSum = int16_t(waitSum + w); ++waitCnt; waitLong += w >= 6 * np; born[s] = int16_t(turnNo + 1); }
   static int type(int c) { return c / 9; } static int val(int c) { return cfg.vals[c % 9]; }
   static int kind(int c) { return type(c) * 5 + val(c) - 1; }
   static int abil(int c) { int a = cfg.ability[type(c)]; return a ? a : cfg.abv[val(c) - 1]; }
@@ -65,6 +69,7 @@ struct Ghosts {
     hand[p][hn[p]++] = deck[--dn];
   }
   bool over() const { return fin; }
+  bool allowed(int c, int s) const { if (val(c) <= cfg.openMax) return true; for (int p = 0; p < np; ++p) if (pileN[s][p]) return true; return false; }
   int total(int s) const { int t = 0; for (int p = 0; p < np; ++p) t += fearSum[s][p]; return t; }
   bool canDraw() const { return hn[cur] < cfg.handMax && !extra && (dn || (xn && shuffles < cfg.reshuffles)); }
   // move: 0 = draw, 1 + 5*i + s = play hand card i on slot s, 200 = pass
@@ -72,7 +77,7 @@ struct Ghosts {
     int n = 0; if (canDraw()) m[n++] = 0;
     if (extra) m[n++] = 200;
     uint32_t seen = 0;
-    for (int i = 0; i < hn[cur]; ++i) { int k = kind(hand[cur][i]); if (seen >> k & 1) continue; seen |= 1u << k; for (int s = 0; s < rowN; ++s) if (row[s] >= 0) m[n++] = 1 + 5 * i + s; }
+    for (int i = 0; i < hn[cur]; ++i) { int k = kind(hand[cur][i]); if (seen >> k & 1) continue; seen |= 1u << k; for (int s = 0; s < rowN; ++s) if (row[s] >= 0 && allowed(hand[cur][i], s)) m[n++] = 1 + 5 * i + s; }
     if (!n) m[n++] = 200; return n;
   }
   void endTurn() {
@@ -85,6 +90,7 @@ struct Ghosts {
     if (turnNo > 400) fin = true;
   }
   void flee(int s, int by) {
+    leaves(s); fearSum[s][by] = int8_t(fearSum[s][by] + cfg.lastBonus);
     int best = -1, w = by; for (int p = 0; p < np; ++p) best = std::max<int>(best, fearSum[s][p]);
     if (fearSum[s][by] == best && cfg.tie) w = by; else for (int k = 1; k <= np; ++k) { int p = (by + k) % np; if (fearSum[s][p] == best) { w = p; break; } }
     int g = row[s]; goneMask |= 1u << g; pts[w] = int8_t(pts[w] + cfg.value[g]); ++famc[w][cfg.fam[g]]; ++took[w];
@@ -93,6 +99,7 @@ struct Ghosts {
       for (int i = 0; i < pileN[s][p]; ++i) disc[xn++] = pileC[s][p][i];
     }
     for (int p = 0; p < np; ++p) { if (cfg.consol == 2 && p != w && pileN[s][p]) drawCard(p); pileN[s][p] = 0; fearSum[s][p] = 0; }
+    if (w != by) pts[by] = int8_t(pts[by] + cfg.finisherPts);
     if (cfg.finisherDraw && w != by) for (int k = 0; k < cfg.finisherDraw; ++k) drawCard(by);
     row[s] = gd ? gdeck[--gd] : -1;
   }
@@ -142,16 +149,17 @@ struct Ghosts {
     for (int i = 0; i < hn[p]; ++i) {
       int c = hand[p][i], k = kind(c); if (seen >> k & 1) continue; seen |= 1u << k;
       int ab = abil(c), vc = val(c); double cost = 0.45 * vc; if (ab == 1) cost -= 0.6; if (ab == 4) cost -= 0.5;
-      for (int s = 0; s < rowN; ++s) if (row[s] >= 0) {
+      for (int s = 0; s < rowN; ++s) if (row[s] >= 0 && allowed(c, s)) {
         int g = row[s], f = fearOf(c, g), t = tot[s], mine = my[s] + f, opp = op[s]; double v = r.unit() * .25 - cost;
         if (ab == 2 && opp) { v += 0.5; opp -= 1; t -= 1; }
         int rem = cfg.nerve[g] - t - f;
-        if (rem <= 0) v += (mine > opp || (mine == opp && cfg.tie)) ? w[s] : -0.7 * w[s] / (np - 1) - 1;
+        if (rem <= 0) v += (mine + cfg.lastBonus > opp || (mine == opp && cfg.tie)) ? w[s] : -0.7 * w[s] / (np - 1) - 1;
         else { double share = double(mine - opp) / cfg.nerve[g]; v += w[s] * (0.25 + 0.5 * share) - (rem <= 3 ? (mine - opp >= rem ? -0.3 : 1.0) : 0); }
         if (v > bv || !any) { bv = v; b = 1 + 5 * i + s; any = true; } } }
     return b;
   }
   void collect(Stats& st, const double* w) const {
+    st.rowSum += double(waitSum) / np; st.rowCnt += waitCnt; st.rowLong += waitLong; for (int s = 0; s < rowN; ++s) if (row[s] >= 0) { int a = turnNo - born[s]; st.rowSum += double(a) / np; ++st.rowCnt; st.rowLong += a >= 6 * np; }
     if (st.cardUsed.empty()) { st.cardUsed.resize(20); st.cardWon.resize(20); st.cardHeld.resize(20); }
     for (int p = 0; p < np; ++p) for (int k = 0; k < 20; ++k) if (playedKind[p][k]) { st.cardUsed[k] += playedKind[p][k]; st.cardWon[k] += playedKind[p][k] * w[p] * np; }
   }

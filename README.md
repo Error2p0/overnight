@@ -43,6 +43,6 @@ make build/balance && build/balance 2000 12
 
 ## Známa slabina
 
-Hosť, pri ktorom má niekto istý náskok, môže v rade ostať dlho, lebo súperom sa neoplatí dokončiť ho. Skúšaná odmena za dokončenie nepomohla (pozri `log/balance.md`).
+Hosť, pri ktorom má niekto istý náskok, môže v rade ostať dlho, lebo súperom sa neoplatí dokončiť ho. V simulácii čaká pri 2 hráčoch asi 16 % hostí šesť kôl a viac, pri 3 a 4 hráčoch 2 až 4 %. Štyri skúšané zmeny pravidiel to neskrátili (pozri `log/balance.md`).
 
 Písma v `assets/fonts` majú licenciu SIL Open Font License.

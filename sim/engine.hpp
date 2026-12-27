@@ -78,10 +78,12 @@ struct Stats {
   long games = 0, unfinished = 0; double win[4] = {0}, botWin[3] = {0}, botSeats[3] = {0};
   double turns = 0, halfLeadLost = 0, halfLeadGames = 0, spread = 0, scoreSum = 0;
   long decisions = 0, real = 0; double options = 0, close = 0;
+  double rowSum = 0, rowCnt = 0, rowLong = 0;          // how many rounds a guest waits in the row; long = 6 rounds or more
   std::vector<double> cardUsed, cardWon, cardHeld;   // per card kind
   void add(const Stats& o) {
     games += o.games; unfinished += o.unfinished; turns += o.turns; halfLeadLost += o.halfLeadLost; halfLeadGames += o.halfLeadGames;
     spread += o.spread; scoreSum += o.scoreSum; decisions += o.decisions; real += o.real; options += o.options; close += o.close;
+    rowSum += o.rowSum; rowCnt += o.rowCnt; rowLong += o.rowLong;
     for (int i = 0; i < 4; ++i) win[i] += o.win[i];
     for (int i = 0; i < 3; ++i) { botWin[i] += o.botWin[i]; botSeats[i] += o.botSeats[i]; }
     if (cardUsed.size() < o.cardUsed.size()) { cardUsed.resize(o.cardUsed.size()); cardWon.resize(o.cardUsed.size()); cardHeld.resize(o.cardUsed.size()); }

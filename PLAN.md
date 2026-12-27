@@ -9,5 +9,5 @@
 - [x] C7 Fresh agents play from the rulebook alone; log checked by an independent rules script. *Accept: deviations listed, unclear sentences fixed.*
 
 ## Pass 2
-- [ ] C8 Second round of rulebook-only games after the fixes.
-- [ ] C9 More seeds for the final balance check.
+- [x] C8 Second round of rulebook-only games after the fixes.
+- [x] C9 More seeds for the final balance check.
