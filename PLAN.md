@@ -12,5 +12,5 @@ Tick = done and accepted. No spoilers here; details live in `SPOILERS/`.
 - [x] T7 Fix what the playtests showed, rebuild, retest.
 
 ## Pass 2
-- [ ] T8 More playtests of the unchanged final version with mixed tables.
-- [ ] T9 Polish texts and layout.
+- [x] T8 More playtests of the unchanged final version with mixed tables. *Result: games 15 (8 guests) and 16 (7 guests): 3/7 and 5/6, together 62 %; nobody above 40 % sure before round 3.*
+- [x] T9 Booklets now say what to answer when asked about something the booklet does not cover (the most common complaint in games 15 and 16).

@@ -43,7 +43,7 @@ if (moj > 0) {
   while (!hraju.every(i => fs.existsSync(sub(p, i)))) { if (Date.now() - t0 > 540e3) { console.log('Ostatní ešte píšu. Zavolajte „dalej“ znova.'); process.exit(); } await new Promise(r => setTimeout(r, 1500)); }
 }
 const k = KROKY[moj]; let out = '';
-if (moj === 0) out += `${uvod.prichod}\n\n${uvod.vecer}\n\n${uvod.polnoc}\n\nPRAVIDLÁ: Vrah je presne jeden a konal sám. O vražde a o tom, čo s ňou súvisí, smie klamať len vrah. Ostatní nesmú tvrdiť nepravdu o tom, kde boli a čo videli, ale smú odmietnuť odpoveď alebo sa vyhnúť. V 3. kole musia všetci okrem vraha na priamu otázku, kde boli, odpovedať pravdivo. Kto nehrá, nie je vrah. Hrajú: ${hraju.map(meno).join(', ')}.\n\n${brozura()}\n\n`;
+if (moj === 0) out += `${uvod.prichod}\n\n${uvod.vecer}\n\n${uvod.polnoc}\n\nPRAVIDLÁ: Vrah je presne jeden a konal sám. O vražde a o tom, čo s ňou súvisí, smie klamať len vrah. Ostatní nesmú tvrdiť nepravdu o tom, kde boli a čo videli, ale smú odmietnuť odpoveď alebo sa vyhnúť. V 3. kole musia všetci okrem vraha na priamu otázku, kde boli, odpovedať pravdivo. Čo v brožúre nie je, na to si nespomínate, miesta, časy ani svedkov si nevymýšľajte. Kto nehrá, nie je vrah. Hrajú: ${hraju.map(meno).join(', ')}.\n\n${brozura()}\n\n`;
 else out += `--- ČO POVEDALI OSTATNÍ ---\n${bezSuk(prepis(KROKY[moj - 1]))}\n\n`;
 if (k.endsWith('a')) out += kolo(+k[0]) + '\n\n';
 out += `>>> VÁŠ KROK (${moj + 1}/${KROKY.length}): ${POKYN[k === 'hlas' ? 'h' : k[1]]}`;

@@ -20,6 +20,10 @@ Istota pred 3. kolom = najvyššia istota nevinného hráča na konci 2. kola.
 | 12 | 8 | L | 0/7 | 55 % | v 3. kole pribudla otázka na čas, tri nápovedy |
 | 13 | 6 | L, vrah S | 0/5 | 55 % | – |
 | 14 | 6 | miešaní | 2/5 | 45 % | v dohode stojí „u notára“, perla len „na prahu“ |
+| 15 | 8 | miešaní | 3/7 | 40 % | nič, konečná verzia |
+| 16 | 7 | miešaní (vymenené úlohy) | 5/6 | 40 % | nič, konečná verzia |
 
 Zmena po každej hre znamená, že hry netestujú tú istú verziu. Najbližšie k dnešnej verzii sú hry 11 až 14.
-Záver: dôkladní hráči to vyriešia vždy, príležitostní bez nápovedy nie. Pri zmiešanom stole 40 %.
+Záver: dôkladní hráči to vyriešia vždy, príležitostní bez nápovedy nie. Pri zmiešanom stole 40 % (hra 14).
+Konečná verzia bez ďalších zmien (hry 15 a 16): spolu 8 z 13, teda 62 %. Samotná hra 16 je s 83 % nad cieľom. Istota nevinných pred 3. kolom najviac 40 %.
+Pozor: hrali jazykové modely, nie ľudia. Výsledok závisí najmä od toho, koľko dôkladných hráčov sedí pri stole.
