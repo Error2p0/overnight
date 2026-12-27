@@ -1,0 +1,22 @@
+2 players: seats 47.6 52.4 | turns per player 17.1 | avg score 18.2, winner-loser gap 8.1 | options 14.9 | real choices 49%
+  PASS 2p seat: largest gap to fair share    2.42   (target <= 3 points)
+  PASS 2p halfway leader loses              30.30   (target >= 30 %)
+3 players: seats 29.1 37.1 33.8 | turns per player 15.2 | avg score 16.0, winner-loser gap 9.3 | options 14.2 | real choices 49%
+  FAIL 3p seat: largest gap to fair share    4.28   (target <= 3 points)
+  PASS 3p halfway leader loses              45.09   (target >= 30 %)
+4 players: seats 24.6 22.3 25.1 28.0 | turns per player 14.0 | avg score 14.4, winner-loser gap 12.4 | options 11.5 | real choices 45%
+  PASS 4p seat: largest gap to fair share    2.97   (target <= 3 points)
+  PASS 4p halfway leader loses              57.09   (target >= 30 %)
+  PASS 2p strong beats greedy               94.75   (target >= 60 %)
+  PASS 2p strong beats random              100.00   (target >= 80 %)
+  cards: plays per copy relative to average / win lift when played
+    type 0:  [1] 1.06/1.061  [2] 1.00/0.981  [3] 0.94/1.171
+    type 1:  [1] 1.07/1.030  [2] 1.01/0.963  [3] 0.95/1.082
+    type 2:  [1] 1.05/1.047  [2] 0.99/0.971  [3] 0.92/1.116
+    type 3:  [1] 1.05/1.050  [2] 1.01/0.924  [3] 0.95/1.045
+  PASS least used card (1 = average)         0.92   (target >= 0.60)
+  PASS most used card (1 = average)          1.07   (target <= 1.50)
+  FAIL strongest card: win lift              1.17   (target <= 1.15)
+  PASS weakest card: win lift                0.92   (target >= 0.90)
+  PASS games that did not end                0.00   (target 0)
+3000 games, 2 failed targets

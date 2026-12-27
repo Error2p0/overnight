@@ -1,0 +1,31 @@
+{
+  "title": "Posledný zhasne",
+  "scares": [
+    { "id": 0, "name": "Reťaze", "text": "štrngajú" },
+    { "id": 1, "name": "Prievan", "text": "sfukuje sviečky" },
+    { "id": 2, "name": "Tieň", "text": "rastie po stene" },
+    { "id": 3, "name": "Kvílenie", "text": "ide z komína" }
+  ],
+  "values": [1, 1, 1, 2, 2, 2, 3, 3, 3],
+  "families": ["Umelci", "Boháči", "Vedci"],
+  "guests": [
+    { "nerve": 4, "value": 2, "fear": 0, "fam": 0, "name": "Básnik bez rýmu", "line": "Píše o hrôze. Nikdy ju nezažil." },
+    { "nerve": 5, "value": 2, "fear": 3, "fam": 1, "name": "Dedič gombíkárne", "line": "Zaplatí, len nech je ticho." },
+    { "nerve": 5, "value": 3, "fear": 1, "fam": 0, "name": "Smutná harfistka", "line": "Struny jej praskajú samy." },
+    { "nerve": 6, "value": 3, "fear": 2, "fam": 0, "name": "Maliar zátiší", "line": "Jablko sa mu pohlo. Prisahá." },
+    { "nerve": 6, "value": 3, "fear": 0, "fam": 1, "name": "Pani troch pudlov", "line": "Pudly už sedia v kufri." },
+    { "nerve": 7, "value": 4, "fear": 0, "fam": 0, "name": "Operná diva", "line": "Jej výkrik rozbije okuliare." },
+    { "nerve": 7, "value": 4, "fear": 1, "fam": 0, "name": "Kúzelník na penzii", "line": "Tento trik nepozná." },
+    { "nerve": 8, "value": 5, "fear": 0, "fam": 2, "name": "Profesorka hluku", "line": "Všetko má v tabuľke. Skoro." },
+    { "nerve": 9, "value": 6, "fear": 3, "fam": 0, "name": "Slávny režisér", "line": "Kričí strih! Nikto neprestal." },
+    { "nerve": 4, "value": 2, "fear": 1, "fam": 2, "name": "Zberateľ machu", "line": "Mach sa nehýbe. To má rád." },
+    { "nerve": 5, "value": 3, "fear": 1, "fam": 1, "name": "Kráľ paštét", "line": "Chladnička sa otvorila sama." },
+    { "nerve": 6, "value": 3, "fear": 2, "fam": 2, "name": "Meteorológ amatér", "line": "Hmlu v izbe nepredpovedal." },
+    { "nerve": 6, "value": 3, "fear": 3, "fam": 2, "name": "Prísna archivárka", "line": "Kto prehádzal kartotéku?" },
+    { "nerve": 7, "value": 4, "fear": 3, "fam": 1, "name": "Barónka z prízemia", "line": "Má zámok. Tento je horší." },
+    { "nerve": 7, "value": 4, "fear": 2, "fam": 1, "name": "Riaditeľ cirkusu", "line": "Levy áno. Skriňa nie." },
+    { "nerve": 8, "value": 5, "fear": 1, "fam": 2, "name": "Lovkyňa bacilov", "line": "Toto pod mikroskopom nebolo." },
+    { "nerve": 8, "value": 5, "fear": 0, "fam": 2, "name": "Vynálezca štupľov", "line": "Nepočuje nič. Zatiaľ." },
+    { "nerve": 9, "value": 6, "fear": 2, "fam": 1, "name": "Grófka Nebojsová", "line": "Nebojí sa ničoho. Vraj." }
+  ]
+}

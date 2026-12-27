@@ -1,0 +1,18 @@
+
+== A Night shift (simultaneous bidding)
+2p planners: turns/player 9.0, options 5.0, real choices 39.0% = 3.5 per player per game with 2.7 good options each, halfway leader loses 32.6%, seats 45.8 54.2  unfinished 0
+3p planners: turns/player 9.0, options 5.0, real choices 33.4% = 3.0 per player per game with 3.0 good options each, halfway leader loses 39.7%, seats 30.9 25.8 43.4  unfinished 0
+4p planners: turns/player 9.0, options 5.0, real choices 31.6% = 2.8 per player per game with 3.0 good options each, halfway leader loses 46.2%, seats 19.7 18.3 25.5 36.5  unfinished 0
+2p planner beats greedy 79.6%, random 81.0%; greedy beats random 64.7%
+
+== B Last straw (shared fear, majority)
+2p planners: turns/player 19.9, options 13.2, real choices 52.1% = 10.4 per player per game with 4.0 good options each, halfway leader loses 26.8%, seats 48.6 51.4  unfinished 0
+3p planners: turns/player 17.3, options 14.1, real choices 53.7% = 9.3 per player per game with 3.8 good options each, halfway leader loses 40.1%, seats 31.1 32.8 36.1  unfinished 0
+4p planners: turns/player 17.8, options 12.4, real choices 45.4% = 8.1 per player per game with 3.8 good options each, halfway leader loses 51.0%, seats 24.6 26.1 23.5 25.9  unfinished 0
+2p planner beats greedy 83.6%, random 99.0%; greedy beats random 99.2%
+
+== C Collectors (cards are guests and resources)
+2p planners: turns/player 29.6, options 6.7, real choices 56.1% = 16.6 per player per game with 2.8 good options each, halfway leader loses 46.4%, seats 44.7 55.3  unfinished 0
+3p planners: turns/player 18.9, options 6.7, real choices 54.5% = 10.3 per player per game with 2.7 good options each, halfway leader loses 67.8%, seats 31.9 33.9 34.1  unfinished 0
+4p planners: turns/player 13.7, options 6.6, real choices 51.1% = 7.0 per player per game with 2.6 good options each, halfway leader loses 80.1%, seats 22.9 23.6 26.3 27.2  unfinished 0
+2p planner beats greedy 98.3%, random 99.0%; greedy beats random 81.1%

@@ -1,0 +1,4 @@
+00-base: 10000 games, 3 failed targets
+01-no-fours: 10000 games, 3 failed targets
+02-ones-draw: 10000 games, 2 failed targets
+03-ones-play-on: 10000 games, 5 failed targets
