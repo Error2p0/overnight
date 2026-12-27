@@ -11,4 +11,4 @@
 
 ## Pass 2
 - [x] H9 20 more solved hunts (50 in total) after the rewrites, some in English.
-- [ ] H10 Second audit of the riddles.
+- [x] H10 Second audit of the riddles.
