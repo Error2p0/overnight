@@ -32,3 +32,4 @@ Sumy na obrazovkách a v tlačenej faktúre sedeli s XML na cent. Našiel však 
 
 Neurobili sme: prepočet cudzích mien na eurá, dátum prijatia (v XML nie je) a súbor pre kontrolný výkaz.
 
+Tretia kontrola: iný nezávislý „účtovník“ porovnal vlastným skriptom 2 151 vyplnených buniek exportov so súbormi XML. Rozdiel nenašiel žiadny. Podľa jeho pripomienok pribudli upozornenia medzi súbormi (dva dobropisy k jednej faktúre, variabilný symbol inej faktúry), číslo objednávky u dodávateľa a jasnejšie názvy stĺpcov.
