@@ -15,15 +15,17 @@ def flee(q, by):
         w = turn_order(by)
         while sums.get(w) != best: w = turn_order(w)
     back = {p: max(int(c[1]) for c in l) for p, l in pile[q].items() if l and p != w and len(hands[p]) < 7}; taken = False
-    while nxt()[0] in ('take', 'back', 'clear', 'reveal') :
+    g = row[q]; new = False
+    while nxt()[0] in ('take', 'back', 'clear', 'reveal'):
         l = nxt(); i += 1
-        if l[0] == 'take': taken = True; (int(l[1]) == w and l[2] == q) or errs.append(f'krok {i}: hosťa mal získať hráč {w}, nie {l[1]}'); won[int(l[1])].append(row[q])
-        elif l[0] == 'back': p = int(l[1]); (p in back and int(l[2][1]) == back.pop(p, None)) or errs.append(f'krok {i}: nesprávna útecha {l}'); hands[p].append(l[2]); pile[q][p].remove(l[2])
-        elif l[0] == 'reveal': row[q] = int(l[2]); pile[q] = {}; left -= 1; return bool(back) and errs.append(f'krok {i}: chýba útecha pre {list(back)}')
+        if l[0] == 'take': taken = True; (int(l[1]) == w and l[2] == q) or errs.append(f'krok {i}: hosťa mal získať hráč {w}, nie {l[1]}'); won[int(l[1])].append(g)
+        elif l[0] == 'back': p = int(l[1]); (p in back and int(l[2][1]) == back.pop(p, None)) or errs.append(f'krok {i}: nesprávna útecha {l}'); hands[p].append(l[2])
+        elif l[0] == 'reveal': new = True; row[q] = int(l[2]); pile[q] = {}; left -= 1
     if not taken: errs.append(f'krok {i}: hosť mal utiecť')
     if back: errs.append(f'krok {i}: chýba útecha pre {list(back)}')
-    if left > 0: errs.append(f'krok {i}: chýba nový hosť')
-    row.pop(q, None); pile.pop(q, None)
+    if not new:
+        if left > 0: errs.append(f'krok {i}: chýba nový hosť')
+        row.pop(q, None); pile.pop(q, None)
 last = False
 while i < len(L):
     l = L[i]; i += 1

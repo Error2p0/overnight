@@ -2,3 +2,10 @@
 01-no-fours: 10000 games, 3 failed targets
 02-ones-draw: 10000 games, 2 failed targets
 03-ones-play-on: 10000 games, 5 failed targets
+04-twos-draw: 10000 games, 3 failed targets
+05-vip-after-midnight: 10000 games, 1 failed targets
+06-losers-take-back-best: 10000 games, 1 failed targets
+07-extra-start-card: 10000 games, 0 failed targets
+08-finisher-loses-ties: 10000 games, 2 failed targets
+09-three-guests-in-row: 10000 games, 1 failed targets
+10-everyone-one-more-turn: 10000 games, 2 failed targets

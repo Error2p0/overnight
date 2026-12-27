@@ -35,6 +35,7 @@ inline Config FINAL() {
   c.abv[0] = 4; c.abv[1] = 1;                                                  // steps 3 and 4: ones play on, twos draw
   c.halves = 1; c.consol = 1;                                                  // steps 5 and 6
   c.rowFor[2] = 3; c.rowFor[3] = 3; c.rowFor[4] = 4;                           // step 9
+  c.seatBonus[2][0] = 1;                                                       // step 11: the starter gets one more card with 2 players
   return c;
  }
 
