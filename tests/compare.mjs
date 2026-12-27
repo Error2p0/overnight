@@ -1,0 +1,4 @@
+// Porovná naše nálezy s oficiálnymi pravidlami. Vráti chýbajúce a nadbytočné čísla pravidiel.
+import { parseXml } from '../src/xml.js'; import { validate } from '../src/rules.js'; import { official } from './oracle.mjs';
+const SKIP = /^(BR-(AF|AG|B|IG|IP)-|DE-|DK-|NO-|SE-|IT-|GR-|IS-|NL-|UBL-CR|PEPPOL-COMMON-(?!R040)|PEPPOL-EN16931-CL00[45])/;
+export function compare(xml) { const F = validate(parseXml(xml)); const ours = new Set(F.flatMap(f => f.ids).filter(i => !/^(APP|FORMAT|UBL$)/.test(i))); const { fired, fatal } = official(xml); const off = new Set([...fired.keys()].filter(i => !SKIP.test(i))); return { missing: [...off].filter(i => !ours.has(i)), extra: [...ours].filter(i => !off.has(i)), off, invalid: [...fatal].some(i => !SKIP.test(i)), ourInvalid: F.some(f => f.level === 'error'), quiet: F.some(f => f.level === 'error') && !F.some(f => f.level === 'error' && !f.hidden) }; }

@@ -1,0 +1,13 @@
+// Náhodne poškodí platnú faktúru: zmaže, zdvojí, vyprázdni alebo zmení údaj.
+export function mutate(xml, rnd) {
+  const pick = (a) => a[Math.floor(rnd() * a.length)]; let s = xml; const k = 1 + Math.floor(rnd() * 2); const log = [];
+  for (let i = 0; i < k; ++i) { const els = [...s.matchAll(/<((?:cbc|cac):\w+)(\s[^>]*)?>([^<]*)<\/\1>/g)], blocks = [...s.matchAll(/<(cac:\w+)>(?:(?!<cac:\1>)[\s\S])*?<\/\1>/g)]; const t = pick(['del', 'delb', 'dup', 'empty', 'num', 'num', 'code', 'code', 'attr', 'cat', 'rate']); const cut = (m, r) => { s = s.slice(0, m.index) + r + s.slice(m.index + m[0].length); };
+    if (t === 'del') { const m = pick(els); log.push('del ' + m[1]); cut(m, ''); } else if (t === 'delb') { const m = pick(blocks); if (!m) continue; log.push('delb ' + m[1]); cut(m, ''); } else if (t === 'dup') { const m = pick(els); log.push('dup ' + m[1]); cut(m, m[0] + m[0]); } else if (t === 'empty') { const m = pick(els); log.push('empty ' + m[1]); cut(m, `<${m[1]}${m[2] ?? ''}></${m[1]}>`); }
+    else if (t === 'num') { const m = pick(els.filter(m => /Amount|Quantity|Percent|Multiplier/.test(m[1]))); const v = +m[3], n = pick([(v + 0.01).toFixed(2), (v + 1.5).toFixed(2), (v * 1.07).toFixed(3), (-v).toFixed(2), '0', String(v + 100)]); log.push(`${m[1]} ${m[3]}->${n}`); cut(m, m[0].replace('>' + m[3] + '<', '>' + n + '<')); }
+    else if (t === 'code') { const c = els.filter(m => /Code|Date|CompanyID|EndpointID|ProfileID|CustomizationID|Indicator/.test(m[1])); const m = pick(c), n = pick(['XX', '381', '999', 'SK', 'EUR', '2026-13-01', '2017-10-10', 'true', 'false', '384', '49', 'Q1234']); log.push(`${m[1]}=${n}`); cut(m, m[0].replace('>' + m[3] + '<', '>' + n + '<')); }
+    else if (t === 'attr') { const a = [...s.matchAll(/ (currencyID|unitCode|schemeID)="([^"]*)"/g)], m = pick(a), n = pick(['', ` ${m[1]}="USD"`, ` ${m[1]}="H87"`, ` ${m[1]}="0088"`]); log.push(m[0] + '->' + n); cut(m, n); }
+    else if (t === 'cat') { const m = pick([...s.matchAll(/<cbc:ID>(S|E|Z|O|AE)<\/cbc:ID>/g)]); if (!m) continue; const n = pick(['S', 'E', 'Z', 'AE', 'K', 'G', 'O', 'W']); log.push('cat ' + n); if (rnd() < .5) s = s.replaceAll(m[0], `<cbc:ID>${n}</cbc:ID>`); else cut(m, `<cbc:ID>${n}</cbc:ID>`); }
+    else { const m = pick([...s.matchAll(/<cbc:Percent>([^<]*)</g)]); if (!m) continue; const n = pick(['0', '20', '25.00', '19']); log.push('rate ' + n); if (rnd() < .5) s = s.replaceAll(m[0], `<cbc:Percent>${n}<`); else cut(m, `<cbc:Percent>${n}<`); } }
+  return [s, log.join('; ')];
+}
+export const seeded = (a) => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
