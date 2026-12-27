@@ -25,6 +25,10 @@ Notes on honesty: step 02b was run after the others, to split a step that had ch
 - `log/final-check.txt`: 20,000 games with a new seed, **all targets pass**.
 - `log/final-check-stronger-bots.txt`: 10,000 games with planners that look twice as deep. Everything passes except one card: the weakest scare card has a win lift just below 0.90 (limit 0.90).
 
+## More seeds (pass 2)
+
+Five seeds with 20,000 games each (`log/final-check.txt`, `log/seed-*.txt`), 100,000 games in total: **all targets pass with every seed**. Average win share per seat: 49.9 / 50.1 with 2 players, 31.7 / 33.9 / 34.4 with 3, 23.7 / 24.7 / 26.1 / 25.5 with 4. The first seat is slightly weaker with 3 and 4 players, about 1.5 points below its fair share.
+
 ## Guests that wait too long (pass 2)
 
 All three rulebook playtests noticed guests that stay in the row for a long time, so the wait is now measured in every run. A round is one turn of every player.
