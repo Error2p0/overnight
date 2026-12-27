@@ -17,3 +17,7 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 - 03:50 treasure-hunt: 30 hunts solved by fresh agents (150 of 150 cards), unclear clues rewritten – pass 1 done
 - 03:50 invoice-reader: official Peppol examples and official rule files downloaded, building
 - 04:08 invoice-reader: app, exports, pages, accountant review; 23 tests green, same verdict as the official rules on 154 official assertions – pass 1 done for all four. Pass 2 started
+- 04:17 murder-mystery: 2 more playtests, now of the unchanged final version (16 games in total); one more rule in the booklets
+- 04:21 container restarted, nothing lost, continued
+- 04:22 invoice-reader: element order check added
+- 04:23 treasure-hunt: 51 hunts solved in total, two real faults found and fixed, second riddle audit done, PDF library updated
