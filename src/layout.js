@@ -16,8 +16,8 @@ export class Page {
   art(svg, x, y, size, o = {}) { const k = size / 120; return this.raw(`<g transform="translate(${x} ${y}) scale(${k})"${o.opacity ? ` opacity="${o.opacity}"` : ''}>${svg}</g>`); }
   // Vráti y pod posledným riadkom. box: {maxW, maxH}
   text(str, x, y, o = {}) {
-    const { font = 'Andika', size = 12, min = 8, maxW = 1e9, maxH = 1e9, align = 'left', color = '#2b2b3a', lh = 1.32, mirror = false, flip = false } = o; str = String(str);
-    let sz = size, lines; for (; ; sz -= 0.5) { lines = wrap(str, font, sz, maxW); const wide = Math.max(...lines.map(l => width(l, font, sz))); if ((wide <= maxW + 0.01 && lines.length * sz * PT * lh <= maxH + 0.01)) break; if (sz <= min) { this.issues.push(`${this.label}: text sa nezmestil „${str.slice(0, 50)}“`); break; } }
+    const { font = 'Andika', size = 12, min = 8, maxW = 1e9, maxH = 1e9, align = 'left', color = '#2b2b3a', lh = 1.32, mirror = false, flip = false, oneLine = false } = o; str = String(str);
+    let sz = size, lines; for (; ; sz -= 0.5) { lines = oneLine ? str.split('\n') : wrap(str, font, sz, maxW); const wide = Math.max(...lines.map(l => width(l, font, sz))); if ((wide <= maxW + 0.01 && lines.length * sz * PT * lh <= maxH + 0.01)) break; if (sz <= min) { this.issues.push(`${this.label}: text sa nezmestil „${str.slice(0, 50)}“`); break; } }
     const miss = missing(str.replace(/\n/g, ''), font); if (miss.length) this.issues.push(`${this.label}: chýba znak ${miss.join('')}`);
     const fam = font === 'AndikaBold' ? 'font-family="Andika" font-weight="bold"' : `font-family="${font}"`; const step = sz * PT * lh; const H = lines.length * step;
     const mid = align === 'center' ? x : align === 'right' ? x - maxW / 2 : x + maxW / 2;

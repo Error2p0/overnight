@@ -20,6 +20,8 @@ export const POOL = {
   C8: ['mirror', 'backwards', 'numbers', 'symbols', 'logic', 'every2'],
   C9: ['mirror', 'shift', 'numbers', 'symbols', 'grid', 'logic', 'every2', 'backwards']
 };
+// v slovenčine sú CH, DZ a DŽ jedno písmeno
+export const letters = (w, lang) => lang === 'sk' ? w.match(/ch|dz|dž|./giu) : [...w];
 export const RULES = {
   notFirst: (x) => x !== 1, notLast: (x, _, m) => x !== m, even: (x) => x % 2 === 0, odd: (x) => x % 2 === 1, gt: (x, n) => x > n, lt: (x, n) => x < n, not: (x, n) => x !== n, nextTo: (x, n) => Math.abs(x - n) === 1, notNextTo: (x, n) => Math.abs(x - n) !== 1 // samo číslo n pravidlu vyhovuje, preto musí byť odpoveď jediná aj pri tomto čítaní
 };

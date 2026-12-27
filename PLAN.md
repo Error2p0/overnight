@@ -12,3 +12,4 @@
 ## Pass 2
 - [x] H9 20 more solved hunts (50 in total) after the rewrites, some in English.
 - [x] H10 Second audit of the riddles.
+- [x] H11 A fresh agent tries the product as a parent. *Accept: every real error fixed, new tests for letter counting and one-line ciphers.*
