@@ -30,7 +30,8 @@ Súbory v `tests/official/` sú nezmenené ukážky z verejného repozitára Ope
 
 ## Čo nevie
 
-- Nekontroluje národné pravidlá navyše (DE, DK, NO, SE, IT, GR, IS, NL) a dane IGIC, IPSI a taliansku prenesenú daň. Aplikácia to pri takej faktúre povie.
+- Slovenské národné pravidlá Peppol (SK-R-001 až 007) kontroluje. Nekontroluje pravidlá pre dodávateľov z DK, NO, SE, IT, GR, IS a NL ani pre faktúry medzi dvoma nemeckými firmami.
+- Dane IGIC, IPSI a taliansku prenesenú daň kontroluje len čiastočne. Pri týchto faktúrach na to aplikácia upozorní.
 - Poradie údajov kontroluje podľa zoznamu Peppol, nie podľa celej schémy XSD.
 - Číta len UBL. Formát CII (ZUGFeRD, Factur-X) odmietne so zrozumiteľnou správou.
 - Neprepočítava cudzie meny na eurá a nevyrába súbor pre kontrolný výkaz.
