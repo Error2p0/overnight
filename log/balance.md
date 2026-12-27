@@ -18,6 +18,8 @@ Every step: 10,000 games (2,000 each: 2, 3 and 4 equal planners, planner against
 | 10 | Different ending: everybody else gets one more turn | 53.0 / 47.0 | 36.7 / 31.7 / 31.6 | 28.5 / 24.1 / 24.6 / 22.7 | 33 / 49 / 58 % | 0.91–1.07 | 2 | rejected | starter gets ahead at 3 and 4 players |
 | 11 | With 2 players the starter gets a fifth card | 49.4 / 50.6 | 32.9 / 34.5 / 32.6 | 24.3 / 25.4 / 25.2 / 25.1 | 33 / 49 / 60 % | 0.91–1.09 | 0 | kept | all targets pass |
 
+Notes on honesty: step 02b was run after the others, to split a step that had changed two things at once. Step 04 raised the number of failed targets from 2 to 3, but it was kept because it fixed the worst problem (card strength) and the remaining seat gaps were solved by later steps.
+
 ## Final check
 
 - `log/final-check.txt`: 20,000 games with a new seed, **all targets pass**.
