@@ -21,3 +21,7 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 - 04:21 container restarted, nothing lost, continued
 - 04:22 invoice-reader: element order check added
 - 04:23 treasure-hunt: 51 hunts solved in total, two real faults found and fixed, second riddle audit done, PDF library updated
+- 04:33 murder-mystery: two fresh "first-time hosts" read the safe files; one hint at the story removed from the host guide, day-before checklist and clearer timetable added, texts proofread
+- 04:36 card-game: 4-player rulebook playtest, clearer rulebook, five seeds with 100,000 games pass, better card backs
+- 04:42 invoice-reader: two independent accountant reviews; 2,151 exported cells match the source files; VAT summary no longer drops documents silently
+- 04:45 treasure-hunt: tried by a Slovak and an English "parent"; hints, instructions and English corrected, ink-saving option
