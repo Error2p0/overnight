@@ -1,0 +1,3 @@
+import { chromium } from 'playwright'; const out = process.argv[2]; const b = await chromium.launch(); const u = 'file://' + new URL('../dist/index.html', import.meta.url).pathname;
+for (const [n, w, h] of [['home', 1280, 900], ['app', 1280, 900], ['home', 390, 844], ['app', 390, 844]]) { const p = await b.newPage({ viewport: { width: w, height: h } }); const er = []; p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text())); await p.goto(u + '#' + n + '-sk'); await p.waitForTimeout(400); await p.screenshot({ path: `${out}/${n}-${w}.png`, fullPage: true }); console.log(n, w, 'overflow', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), er); await p.close(); }
+await b.close();

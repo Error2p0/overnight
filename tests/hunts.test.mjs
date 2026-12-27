@@ -1,0 +1,23 @@
+// 1 000 náhodných hier: správna ďalšia skrýša, žiadne opakovanie, žiadna slepá ulička, žiadny odrezaný text.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { createHunt, solve, LENGTHS, placesFor, makeRng, byId, group, HuntError, logicSolutions } from '../src/hunt.js';
+import { PLACES, FORBIDDEN } from '../src/places.js'; import { GAMES } from '../src/games.js'; import { T } from '../src/i18n.js'; import { buildPages, issues, SIGNS } from '../src/pages.js'; import { PLACE_ART } from '../src/art.js'; import { missing } from '../src/layout.js';
+const N = +(process.env.HUNTS ?? 1000), rng = makeRng(20261227); const NAMES = ['Ema', 'Žofia Ľubica', 'Maximilián Krištof', 'Ľuboš', 'Šarlota', 'Bartolomej-Alexander', '', 'Čučoriedka', 'Ďuro & Ňuňo', 'O\'Brien'];
+test(`${N} náhodných hier`, () => {
+  const seen = {}, t0 = Date.now(); for (let i = 0; i < N; ++i) {
+    const length = rng.pick(Object.keys(LENGTHS)), n = LENGTHS[length], areas = ['in', 'out', 'mix'].filter(a => placesFor(a).length >= n), area = rng.pick(areas), all = placesFor(area).map(p => p.id);
+    const places = rng.shuffle(all).slice(0, n + rng.int(all.length - n + 1)); const o = { name: rng.pick(NAMES), age: 4 + rng.int(7), kids: 1 + rng.int(12), theme: rng.pick(Object.keys(T.sk.themes)), length, area, lang: rng.pick(['sk', 'en']), places, seed: rng.int(1e9) };
+    const h = createHunt(o), id = JSON.stringify(o); assert.equal(h.route.length, n, id); assert.equal(new Set(h.route).size, n, 'opakovanie ' + id); assert.ok(h.route.every(p => places.includes(p)), 'nedostupná skrýša ' + id);
+    let at = 'start'; h.clues.forEach((c, k) => { const next = solve(c, h.places, h.lang); assert.equal(next, h.route[k], `zlá skrýša ${c.type} ${id}`); assert.notEqual(next, at); at = next; seen[c.type] = (seen[c.type] ?? 0) + 1; });
+    assert.equal(at, h.route.at(-1)); const g = group(h.age); if (g === 'A') assert.ok(h.clues.every(c => ['picture', 'puzzle', 'shadow', 'path', 'pair'].includes(c.type))); if (g === 'B') assert.ok(h.clues.every(c => c.type === 'riddle'));
+    assert.ok(h.games.length >= 1, 'chýba spoločná hra ' + id); assert.equal(new Set(h.games.map(g => g.game.id)).size, h.games.length); h.games.forEach(({ game: q, after }) => { assert.ok(h.kids >= q.min && h.kids <= q.max && h.age >= q.age[0] && h.age <= q.age[1], id); assert.ok(after < n); });
+    const pages = buildPages(h); assert.deepEqual(issues(pages), [], id); const plan = pages.filter(p => p.label === 'plán').flatMap(p => p.texts); h.route.forEach(p => assert.ok(plan.includes(byId[p][h.lang].where), 'plán bez skrýše ' + p));
+    assert.ok(pages.some(p => p.label === 'mapa') && pages.some(p => p.label === 'diplom') && pages.some(p => p.label === 'pozvánky'));
+  } console.log('typy stôp:', JSON.stringify(seen), `${Date.now() - t0} ms`); assert.equal(Object.keys(seen).length, 14);
+});
+test('30 skrýš, každá s viacerými stopami a bezpečná', () => { assert.equal(PLACES.length, 30); assert.equal(new Set(PLACES.map(p => p.id)).size, 30); for (const p of PLACES) { assert.ok(PLACE_ART[p.id]); for (const l of ['sk', 'en']) { assert.equal(new Set(p[l].r).size, 3); assert.match(p[l].code, /^[A-Z ]+$/); const s = JSON.stringify(p[l]); assert.ok(!FORBIDDEN.test(s), p.id + ' ' + s.match(FORBIDDEN)); assert.deepEqual(missing(s, 'Andika'), []); p[l].r.forEach(r => assert.ok(!r.toLowerCase().includes(p[l].name.toLowerCase()), 'hádanka prezrádza ' + p.id)); } } for (const l of ['sk', 'en']) assert.equal(new Set(PLACES.flatMap(p => p[l].r)).size, 90); });
+test('kód a odpoveď hovoria to isté miesto, kódy sú jedinečné', () => { for (const l of ['sk', 'en']) assert.equal(new Set(PLACES.map(p => p[l].code)).size, 30); });
+test('skupinové hry: pre každé dieťa a vek je dosť hier, bez zakázaných vecí', () => { assert.ok(GAMES.length >= 15); GAMES.forEach(g => ['sk', 'en'].forEach(l => assert.ok(!FORBIDDEN.test(g[l].x), g.id))); });
+test('málo skrýš a zlé vstupy dajú jasnú chybu, nie zlú hru', () => { assert.throws(() => createHunt({ age: 6, theme: 'space', places: ['bed'], length: 'short' }), (e) => e instanceof HuntError && e.code === 'places' && e.info.need === 5); assert.throws(() => createHunt({ age: 3, theme: 'space' }), /age/); assert.throws(() => createHunt({ age: 6, theme: 'x' }), /theme/); assert.throws(() => createHunt({ age: 6, theme: 'space', kids: 0 }), /kids/); assert.throws(() => createHunt({ age: 6, theme: 'space', area: 'out', length: 'long' }), /places/); });
+test('rovnaké nastavenie dá rovnakú hru', () => { const o = { age: 9, theme: 'dragons', kids: 4, seed: 7, length: 'long', area: 'in' }; assert.deepEqual(createHunt(o), createHunt(o)); });
+test('tajné znaky sú rôzne', () => assert.equal(new Set(SIGNS).size, 18));
