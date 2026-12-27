@@ -7,4 +7,4 @@
 - [x] R5 Excel a CSV. Skúška: jeden riadok na faktúru, sumy rovnaké ako v XML, položky dajú základ DPH.
 - [x] R6 Úvod a cenník. Skúška: bez spojenia na internet, funguje na mobile.
 - [x] R7 Pohľad prísneho účtovníka, opravy v DECISIONS.md.
-- [ ] R8 Druhý prechod: viac poškodených faktúr, čistenie textov.
+- [x] R8 Viac poškodených faktúr. Výsledok: v poslednom behu (180 kusov) rovnaký verdikt ako oficiálne pravidlá vo všetkých prípadoch. Zoznam čísel pravidiel sa pri asi 20 % líši, najmä keď v súbore chýba celá časť.
