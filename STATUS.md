@@ -10,3 +10,7 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 - 00:06 murder-mystery: story data, texts, consistency tests (T1–T4) done
 - 00:30 murder-mystery: all PDFs built and looked at; playtests 1–9 run, difficulty tuned after each
 - 00:50 murder-mystery: hint cards and README added; playtests 13–14 running; card-game design started
+- 01:10 card-game: three designs compared, balance loop (13 steps x 10,000 games), cards, rulebook, tests, 2 rulebook-only playtests – pass 1 done
+- 01:25 treasure-hunt: generator, 30 places, 14 clue types, app, 1,000-hunt test green, browser tests green
+- 01:26–03:48 paused by the usage limit of the account
+- 03:50 treasure-hunt: solver agents restarted (first attempt was cut off, no results)
