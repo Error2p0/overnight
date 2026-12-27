@@ -19,7 +19,7 @@ Všetky skúšobní riešitelia uhádli, ale opierajú sa o cit, nie o skúšku 
 | 13 | batoh | „Chodí s tebou na výlet a vždy ti visí na pleciach.“ | kabát, bunda |
 | 14 | plyšový medveď | „Vyzerá ako zviera z lesa, ale býva s tebou v izbe a nehryzie.“ | iná plyšová hračka |
 | 15 | polica s knihami | „Keď chceš rozprávku na dobrú noc, vyberieš si ju odtiaľto.“ | tablet alebo telefón |
-| 16 | šmykľavka | „Hore ideš po schodíkoch, dolu po zadku. Pozri sa pod ňu!“ | dieťa vylezie hore, treba dozrieť |
+| 16 | šmykľavka | „Vyjdeš po schodíkoch a zošmykneš sa dolu. Pozri sa pod ňu!“ | dieťa vylezie hore, treba dozrieť |
 | 17 | fúrik | „Je to auto bez motora, ktoré tlačí záhradník.“ | mestské dieťa fúrik nemusí poznať |
 | 18 | zásuvka s ponožkami | obrázok (4–5 rokov) | ponožky v zásuvke môžu vyzerať ako čižmy |
 | 19 | spoločenská hra | obrázok (4–5 rokov) | škatuľa s figúrkou a kockou, záleží na tom, aké hry máte doma |
