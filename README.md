@@ -36,7 +36,7 @@ npm test
 npm run build
 ```
 
-- `npm test` overí príbeh: žiadne rozpory, práve jeden možný vrah, zostavy 6, 7 a 8 hráčov. Výpis nič neprezrádza.
+- `npm test` (treba aj `pdftotext` z balíka poppler-utils) overí príbeh: žiadne rozpory, práve jeden možný vrah, zostavy 6, 7 a 8 hráčov. Overí aj to, že bezpečné súbory neobsahujú tajné texty. Výpis nič neprezrádza.
 - `npm run build` vyrobí všetky PDF a ohlási chybu, ak niekde text pretečie zo strany.
 - Texty sú v `SPOILERS/obsah/`, fakty príbehu v `SPOILERS/facts.json`.
 - Záznamy testovacích hier sú v `SPOILERS/testovacie-hry/`.

@@ -150,3 +150,9 @@ test('bezpečné súbory neobsahujú spoilery', async () => {
     assert.ok(!/posun(ul|uté|utý|u) hod|Blaho|vrahom je|moved.*clock/i.test(t), f);
   }
 });
+test('bezpečné súbory neprezrádzajú texty zo zalepených obálok', async () => {
+  const { execFileSync } = await import('node:child_process'); const { readdirSync } = await import('node:fs'); const { uvod, napovedy, riesenie, stopy } = await import('../SPOILERS/obsah/stopy.mjs');
+  const koren = new URL('../tlac/', import.meta.url).pathname; const cisty = (s) => s.replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase();
+  const vety = [uvod.kolo3, ...napovedy.map(n => n[1]), ...riesenie.nahlas, ...stopy.map(s => s.html)].flatMap(t => t.replace(/<[^>]*>/g, '. ').split(/[.!?\n]+/)).map(cisty).map(s => s.trim()).filter(s => s.split(' ').length >= 5); assert.ok(vety.length > 40);
+  for (const f of readdirSync(koren).filter(f => f.endsWith('.pdf'))) { const t = cisty(execFileSync('pdftotext', ['-raw', koren + f, '-']).toString()); vety.forEach((v, i) => assert.ok(!t.includes(v), `${f} obsahuje tajný text č. ${i}`)); }
+});

@@ -50,7 +50,7 @@ export const uvod = {
   polnoc:`Hodiny v salóne odbili polnoc. Pripili ste si, objímali ste sa, len riaditeľ neprišiel. O päť minút išli po neho recepčný Florián a doktor Lipták. Našli ho v kancelárii. Bol mŕtvy a nebola to nehoda.\n\nTelefón nefunguje. Polícia príde najskôr ráno. A vrah je medzi vami.`,
   kolo1:`Hodiny v salóne ukazujú 00:10. Všetci sedíte pri jednom stole. Otvorte si brožúru na strane „Kto ste“.`,
   kolo2:`Hodiny v salóne ukazujú 00:20. Doktor a Florián sa vrátili do kancelárie a prezreli ju dôkladnejšie. Na stôl položili, čo našli.`,
-  kolo3:`Hodiny v salóne ukazujú 00:30. Víchrica zrazu utíchla a mraky sa roztrhli. Pozriete sa z okna. Hlboko v doline práve v tejto chvíli vyletel prvý ohňostroj. Potom druhý, tretí, celé údolie svieti. A zdola počuť zvony zo všetkých kostolov naraz.\n\nPozriete na hodiny v salóne a potom na rozbité hodinky na stole. Koľko vlastne ukazovali hodiny v hoteli, keď sa Kornelovi rozbili tie jeho?\n\nZa dverami medzitým čaká personál. Priniesli papiere a chcú niečo povedať.`
+  kolo3:`Hodiny v salóne ukazujú 00:30. Víchrica zrazu utíchla a mraky sa roztrhli. Pozriete sa z okna. Hlboko v doline práve v tejto chvíli vyletel prvý ohňostroj. Potom druhý, tretí, celé údolie svieti. A zdola počuť zvony zo všetkých kostolov naraz.\n\nPozriete na hodiny v salóne a potom na rozbité hodinky na stole. Koľko vlastne ukazovali hodiny v hoteli, keď sa Kornelovi rozbili tie jeho?\n\nZa dverami medzitým čaká personál. Priniesol papiere a chce niečo povedať.`
 };
 export const napovedy = [
   ['Prvá nápoveda','Kornelove hodinky šli presne podľa stanice. V doline oslavujú polnoc teraz. Ktoré hodiny teda nešli dobre a o koľko?'],
@@ -66,7 +66,7 @@ export const riesenie = {
   nahlas:[
    `Celý večer ste sa pýtali, kde kto bol o 23:05. Lenže to bola nesprávna otázka.`,
    `Kornelove hodinky šli presne. Nešli presne hodiny hotela. O deviatej, keď zablikali svetlá, ich Florián posunul o pol hodiny dopredu. Chcel, aby kúpna dohoda prepadla skôr. Preto v doline oslavovali polnoc, až keď hotel ukazoval 00:30. A preto sa doktorovi zdalo telo priveľmi teplé.`,
-   `Keď Kornelove hodinky zastali o 23:05, hodiny v hoteli ukazovali 23:35. O 23:20 ešte podpisoval kávu.`,
+   `Keď Kornelove hodinky zastali o 23:05, hodiny v hoteli ukazovali 23:35. O 23:20 ešte podpisoval objednávku kávy.`,
    `Kto teda nemá svedka o 23:35? Margita, Florián a doktor stáli spolu na recepcii. Lola spievala a Irena ju počúvala z prvého radu. Zostávajú traja: Klára, Juraj a notár.`,
    `Juraj tvrdil, že o pol dvanástej hrali v rozhlase Humoresku. V programe však o pol dvanástej stojí niečo iné. Humoreska sa vysielala o jedenástej, teda presne vtedy, keď hodiny hotela ukazovali pol dvanástej. To si nemohol vymyslieť ani vyčítať z novín. Juraj pri prijímači naozaj sedel.`,
    `Klára čakala v knižnici na poschodí. Vrah však prišiel zdola: po zadnom schodisku niekto vyšiel hore a zbehol dolu, až keď doktor odišiel z recepcie. Vtedy už bol doktor v knižnici a Klára s ním. Jej perly sa roztrhli skôr, keď počúvala hádku pri dverách.`,
@@ -80,5 +80,5 @@ export const riesenie = {
    ['Juraj hovorí pravdu.','O pol dvanástej hotelového času počul Humoresku. Kto by si alibi vymyslel podľa novín, povedal by operetné melódie.'],
    ['Klára nebola na schodisku.','Florián počul, že niekto zbehol dolu zadným schodiskom, až keď doktor odišiel hore. Doktor vtedy sedel s Klárou v knižnici.'],
    ['Oskar Blaho v salóne nebol.','Nikto ho tam nevidel. Ak spomenul kapelu, prezradil sa. Podľa kuchárky sedeli muzikanti od 23:30 v kuchyni. Inak ostal posledný z troch bez svedka.'],
-   ['Mal dôvod.','Dohoda o kúpe: pri podpise mal Kornel dostať zálohu z úschovy. Margita vie, že úschovu zariadil notár. Obhorený list prišiel z banky s poľutovaním. Kto iný by pálil správu o peniazoch než ten, kto ich mal strážiť?'] ]
+   ['Mal dôvod.','Dohoda o kúpe: pri podpise mal Kornel dostať zálohu z úschovy. Margita vie, že úschovu zariadil notár. Obhorený list poslala banka a s poľutovaním v ňom niečo oznamuje. Kto iný by pálil správu o peniazoch než ten, kto ich mal strážiť?'] ]
 };

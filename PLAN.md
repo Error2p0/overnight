@@ -14,3 +14,5 @@ Tick = done and accepted. No spoilers here; details live in `SPOILERS/`.
 ## Pass 2
 - [x] T8 More playtests of the unchanged final version with mixed tables. *Result: games 15 (8 guests) and 16 (7 guests): 3/7 and 5/6, together 62 %; nobody above 40 % sure before round 3.*
 - [x] T9 Booklets now say what to answer when asked about something the booklet does not cover (the most common complaint in games 15 and 16).
+- [x] T10 A fresh agent read the safe files as a first-time host. It found one text in the host guide that hinted at the story. The text now waits in a sealed envelope and a test guards the safe files. Also added: a page for the day before, dinner and break in the timetable.
+- [x] T11 Proofreading by a fresh agent: 25 language findings, all handled.
