@@ -1,0 +1,13 @@
+# DECISIONS – treasure-hunt
+
+- The page is one self-contained file (`dist/index.html`) with a strict content policy that forbids every network request. That is how "nothing leaves the browser" is enforced, not only promised.
+- All pages are laid out by one engine in plain JavaScript. The preview, the PDF and the 1,000-hunt test use the same code, so the test sees the real text sizes.
+- Ages 4–5 get pictures, jigsaws, shadows, paths and "find the one without a twin". The only words on their cards are for grown-ups in the plan. Team challenges are read aloud by a grown-up.
+- Codes are written without accents, because diacritics would double the alphabet. The card says so.
+- Logic clues speak only about card numbers, so no Slovak word needs declension.
+- Jigsaw cards are printed whole with cutting lines; a grown-up cuts them. Printing shuffled pieces saves nothing and is harder to check.
+- Slovak names are used only in the nominative ("Ahoj, Ema!"), because the page cannot decline every name.
+- First heading font had no Slovak letters č, ď, ľ, ť; the glyph test caught it. Replaced by Baloo 2.
+- First version of the overflow test missed overlapping texts; I saw it in the rendered PDF and added an overlap check.
+- Solver test 1 (30 hunts, 150 cards, 3 fresh agents): 150 of 150 right. Audit of 180 riddles against all 30 places: 180 of 180 right, but 49 were rewritten because the wording was unnatural or a second answer was thinkable. The logic rule "not at the end of the row" was ambiguous and is now "not the last one".
+- Payments are not connected. Prices are a proposal and the page says so.

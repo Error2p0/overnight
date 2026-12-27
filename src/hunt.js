@@ -12,7 +12,7 @@ export function makeRng(seed) {
 export const byId = Object.fromEntries(PLACES.map(p => [p.id, p]));
 export const placesFor = (area) => PLACES.filter(p => area === 'mix' || p.area === area);
 // tvary, ktoré sa dajú spoznať aj ako čierny tieň
-const SHADOW_OK = ['shoes', 'coat', 'mug', 'umbrella', 'teddy', 'hat', 'chair', 'tree', 'swing', 'slide', 'bike', 'barrow', 'bench', 'table'];
+const SHADOW_OK = ['shoes', 'coat', 'mug', 'umbrella', 'teddy', 'hat', 'chair', 'swing', 'slide', 'bike', 'barrow', 'bench', 'table'];
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const POOL = {
   A: ['picture', 'puzzle', 'path', 'pair', 'shadow'],
