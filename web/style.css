@@ -23,3 +23,5 @@ aside{position:sticky;top:18px}.view{border:var(--line);border-radius:12px;overf
 @media(max-width:900px){.hero,.get,.gen{grid-template-columns:1fr}.fan{height:auto;aspect-ratio:1/.95;max-width:520px}ol.steps,.ages,.prices{grid-template-columns:1fr}.prices>div+div{border-left:0;border-top:var(--line)}.safe .wrap{grid-template-columns:1fr}aside{position:static}.bar a.n{display:none}section{padding:46px 0}}
 @media(max-width:560px){.themes{grid-template-columns:1fr 1fr}.gen h1{font-size:2.1rem}body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.eco{display:flex;gap:.5em;align-items:center;margin:.9rem 0 .2rem;cursor:pointer}.eco input{width:1.15em;height:1.15em}
