@@ -17,7 +17,7 @@
     { "nerve": 7, "value": 4, "fear": 0, "fam": 0, "name": "Operná diva", "line": "Jej výkrik rozbije okuliare." },
     { "nerve": 7, "value": 4, "fear": 1, "fam": 0, "name": "Kúzelník na penzii", "line": "Tento trik nepozná." },
     { "nerve": 8, "value": 5, "fear": 0, "fam": 2, "name": "Profesorka hluku", "line": "Všetko má v tabuľke. Skoro." },
-    { "nerve": 9, "value": 6, "fear": 3, "fam": 0, "name": "Slávny režisér", "line": "Kričí strih! Nikto neprestal." },
+    { "nerve": 9, "value": 6, "fear": 3, "fam": 0, "name": "Slávny režisér", "line": "Kričí: „Strih!“ Nikto neprestal." },
     { "nerve": 4, "value": 2, "fear": 1, "fam": 2, "name": "Zberateľ machu", "line": "Mach sa nehýbe. To má rád." },
     { "nerve": 5, "value": 3, "fear": 1, "fam": 1, "name": "Kráľ paštét", "line": "Chladnička sa otvorila sama." },
     { "nerve": 6, "value": 3, "fear": 2, "fam": 2, "name": "Meteorológ amatér", "line": "Hmlu v izbe nepredpovedal." },

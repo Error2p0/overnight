@@ -25,13 +25,13 @@ export const CARD_CSS = `
 .odv .num{font-size:28pt;line-height:.86}
 .bod{right:-.5mm;top:-.5mm;width:13mm;height:14.500mm;border-radius:0 0 0 5mm;background:#ffd45e}.bod .num{font-size:22pt;line-height:.86}
 .gu .menog{position:absolute;left:2mm;right:2mm;top:48.6mm;text-align:center;font:600 15.5pt/1.02 'Grenze Gotisch'}
-.gu .veta{position:absolute;left:3mm;right:3mm;top:55.4mm;text-align:center;font-style:italic;font-size:8.8pt}
+.gu .veta{position:absolute;left:3mm;right:3mm;top:55.2mm;text-align:center;font-style:italic;font-size:9.4pt}
 .gu .spod{position:absolute;left:0;right:0;bottom:0;height:20.6mm;border-top:.5mm solid ${INK};display:flex}
 .gu .spod>div{flex:1;display:flex;align-items:center;justify-content:center;gap:1.8mm;padding:0 1.6mm;line-height:1.08}
 .gu .spod small{display:block;font-size:7.4pt}.gu .spod b{font-weight:700;font-size:10pt}
 .cas{position:absolute;right:1mm;top:15.6mm;background:#fbf7ec;border:.4mm solid ${INK};border-radius:4mm;padding:.7mm 2.2mm;font:700 7.2pt/1.2 'Alegreya Sans'}
 `;
-const efekt = { 1: ['Zahrajte ešte jednu kartu', 'k tomuto alebo inému hosťovi'], 2: ['Potiahnite si 1 kartu', 'až keď je ťah vyhodnotený'], 3: ['Poriadny strach!', 'bez ďalšieho účinku'] };
+const efekt = { 1: ['Môžete zahrať ešte 1 kartu', 'k hociktorému hosťovi, tretiu už nie'], 2: ['Potiahnite si 1 kartu', 'až keď je ťah vyhodnotený'], 3: ['Poriadny strach!', 'bez ďalšieho účinku'] };
 export const scareCard = (t, v) => { const T = TYPE[t], s = data.scares[t]; const roh = `<span class="num" style="color:${T.d}">${v}</span>${icon(typeIcon[t], '8.4mm', T.d)}`;
   return `<div class="k sc"><div class="ram"><div class="roh hore">${roh}</div><div class="meno">${s.name}<small>${s.text}</small></div><div class="art">${scareArt(t, v)}</div><div class="efekt" style="background:${v < 3 ? T.l : 'none'};left:0;right:0;top:60.200mm;bottom:0;height:auto;padding:0 3mm"><b>${efekt[v][0]}</b>${efekt[v][1]}</div></div></div>`; };
 export const guestCard = (i) => { const g = data.guests[i], late = g.value >= 4, F = FAM[g.fam], T = TYPE[g.fear];
@@ -40,7 +40,7 @@ export const guestCard = (i) => { const g = data.guests[i], late = g.value >= 4,
 const scares = []; for (let t = 0; t < 4; ++t) for (const v of data.values) scares.push(scareCard(t, v));
 const guests = data.guests.map((_, i) => guestCard(i));
 const cards = [...guests, ...scares];
-const backS = `<div class="k">${hotelBack('#1b1f3b', '#9fb4d8', '#ffd45e')}</div>`, backG = `<div class="k">${hotelBack('#6b2f3e', '#f3cfae', '#ffd45e')}</div>`;
+const backS = `<div class="k" style="box-shadow:0 0 0 2mm #1b1f3b">${hotelBack('#1b1f3b', '#9fb4d8', '#ffd45e', 'STRACH')}</div>`, backG = `<div class="k" style="box-shadow:0 0 0 2mm #f6dcc2">${hotelBack('#f6dcc2', '#6b2f3e', '#6b2f3e', 'HOSŤ')}</div>`;
 const marks = () => { let s = ''; const L = 10.5, T = 16.5; for (let c = 0; c <= 3; ++c) { const x = L + c * 63; s += `<i style="left:${x}mm;top:6mm;height:8.500mm;border-left:.2mm solid #000"></i><i style="left:${x}mm;bottom:6mm;height:8.500mm;border-left:.2mm solid #000"></i>`; } for (let r = 0; r <= 3; ++r) { const y = T + r * 88; s += `<i style="top:${y}mm;left:2.500mm;width:6.500mm;border-top:.2mm solid #000"></i><i style="top:${y}mm;right:2.500mm;width:6.500mm;border-top:.2mm solid #000"></i>`; } return s; };
 const grid = () => { let s = ''; for (let c = 0; c <= 3; ++c) s += `<i style="left:${10.5 + c * 63}mm;top:16.5mm;height:264mm;border-left:.1mm solid #999"></i>`; for (let r = 0; r <= 3; ++r) s += `<i style="top:${16.5 + r * 88}mm;left:10.5mm;width:189mm;border-top:.1mm solid #999"></i>`; return s; };
 const page = (list, note, lines = true) => `<section class="a4">${marks()}<div class="g">${list.join('')}</div>${lines ? grid() : ''}<p class="note">${note}</p></section>`;
