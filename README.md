@@ -33,5 +33,6 @@ Súbory v `tests/official/` sú nezmenené ukážky z verejného repozitára Ope
 - Nekontroluje národné pravidlá navyše (DE, DK, NO, SE, IT, GR, IS, NL) a dane IGIC, IPSI a taliansku prenesenú daň. Aplikácia to pri takej faktúre povie.
 - Poradie údajov kontroluje podľa zoznamu Peppol, nie podľa celej schémy XSD.
 - Číta len UBL. Formát CII (ZUGFeRD, Factur-X) odmietne so zrozumiteľnou správou.
+- Neprepočítava cudzie meny na eurá a nevyrába súbor pre kontrolný výkaz.
 - Neoveruje firmy ani IČ DPH v registroch, na to by potrebovala internet.
 - Ceny v cenníku sú návrh, platby nie sú zapojené.

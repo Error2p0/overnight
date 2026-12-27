@@ -18,3 +18,17 @@
 - Vydané a prijaté faktúry sa sčítali bez upozornenia. Teraz upozorníme.
 - Pri prenesení daňovej povinnosti a tovare z EÚ pripomenieme, že daň počíta odberateľ.
 - Tlač na A4 použila rozloženie pre mobil. Opravené a kryté testom.
+
+## Druhá kontrola: nezávislý „účtovník“, ktorý videl len obrazovky, súbory XML a exporty
+
+Sumy na obrazovkách a v tlačenej faktúre sedeli s XML na cent. Našiel však vážnu chybu, ktorú sme si spôsobili sami pri prvej kontrole:
+
+- **Súhrn DPH potichu vynechal faktúry s rovnakým číslom, aj keď mali iné sumy.** Teraz je kópiou len doklad s rovnakým číslom, dátumom aj všetkými sumami. Všetko, čo v súhrne nie je, vymenujeme na obrazovke aj v Exceli.
+- Faktúry, v ktorých nesedia sumy alebo daň, do súhrnu nevstupujú.
+- Rozpis DPH dostal dátum dodania, pôvodnú faktúru a odberateľa. Faktúry dostali IČO odberateľa, BIC, obdobie, stredisko, podmienky, poznámku a sumu na úhradu so znamienkom.
+- Dobropis už netvrdí, že dodávateľ peniaze vráti. Môžu sa aj započítať.
+- Pribudli upozornenia na odpočítanú zálohu, iný variabilný symbol a overenie účtu.
+- Pri chýbajúcej objednávke píšeme, že ju vyžaduje Peppol, nie zákon o DPH.
+
+Neurobili sme: prepočet cudzích mien na eurá, dátum prijatia (v XML nie je) a súbor pre kontrolný výkaz.
+
