@@ -25,3 +25,5 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 - 04:36 card-game: 4-player rulebook playtest, clearer rulebook, five seeds with 100,000 games pass, better card backs
 - 04:42 invoice-reader: two independent accountant reviews; 2,151 exported cells match the source files; VAT summary no longer drops documents silently
 - 04:45 treasure-hunt: tried by a Slovak and an English "parent"; hints, instructions and English corrected, ink-saving option
+- 04:47 murder-mystery: game with 6 guests on the final story, 17 games in total
+- 04:49 FINISH: all four branches cloned fresh, installed, tested and built from their READMEs; MORNING.md written
