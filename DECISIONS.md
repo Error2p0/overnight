@@ -13,6 +13,7 @@
 - Solver test 2 (21 new hunts, 9 of them English, 3 fresh agents): 105 of 105 cards right, 51 hunts and 255 cards in total. It still found two real faults: a logic rule that can be read two ways ("not right next to number 5" when the answer could be 5 itself), solved only with the hint, and a letter grid printed over the code boxes on long answers. Both fixed, both now covered by tests. In the path cards the star was replaced by a ball, because the star marks hiding places.
 - Riddle audit 2 (after the rewrites): Slovak 89 of 90, English 90 of 90 matched the intended place. The one miss was a real fault (a sock drawer riddle that fitted shoes). 22 weak riddles were rewritten; these 22 newest versions were not audited again.
 - A fresh agent used the page and two printed hunts as a parent. All rows of the plan matched the cards. Fixed after it: Slovak CH, DZ and DŽ count as one letter in hints, the backwards cipher never wraps, a "what you need" list, page ranges for printing parts, no colour up to the paper edge, clearer Slovak. Not done: a low-ink mode and separate PDFs (page ranges solve most of it).
+- An English-speaking fresh agent solved two printed hunts (17 of 17 cards) and corrected the English. Its best find: hints on code cards counted the letters of the place name, not of the decoded text. Fixed and tested.
 - Known limit: the solvers are language models, not children.
 - jsPDF updated from 3 to 4 because of published security problems in features we do not use.
 - Payments are not connected. Prices are a proposal and the page says so.

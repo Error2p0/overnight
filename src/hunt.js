@@ -48,7 +48,7 @@ function makeClue(type, rng, place, places, lang, heard) {
   if (type === 'numbers') return { type, words: code.split(' ').map(w => [...w].map(c => AZ.indexOf(c) + 1)) };
   if (type === 'shift') return { type, text: [...code].map(c => c === ' ' ? ' ' : AZ[(AZ.indexOf(c) + 1) % 26]).join('') };
   if (type === 'every2') { const body = code.replace(/ /g, ''); return { type, text: [...body].map((c, i) => c + (i < body.length - 1 ? AZ[rng.int(26)] : '')).join('') }; }
-  if (type === 'grid') { const cells = rng.shuffle([...AZ, ...'1234']); return { type, cells, words: code.split(' ').map(w => [...w].map(c => { const i = cells.indexOf(c); return [Math.floor(i / 6) + 1, i % 6 + 1]; })) }; }
+  if (type === 'grid') { const cells = rng.shuffle([...AZ, ...'****']); return { type, cells, words: code.split(' ').map(w => [...w].map(c => { const i = cells.indexOf(c); return [Math.floor(i / 6) + 1, i % 6 + 1]; })) }; }
   if (type === 'symbols') { const used = [...new Set(code.replace(/ /g, ''))]; const extra = rng.shuffle([...AZ].filter(c => !used.includes(c))).slice(0, Math.max(0, Math.min(3, 18 - used.length))); const key = Object.fromEntries([...used, ...extra].sort().map((c, i, a) => [c, 0])); const signs = rng.shuffle(Array.from({ length: 18 }, (_, i) => i)); Object.keys(key).forEach((c, i) => key[c] = signs[i]); return { type, key, words: code.split(' ').map(w => [...w].map(c => key[c])) }; }
   if (type === 'logic') { const l = makeLogic(rng, place, places); return l && { type, ...l }; }
   throw new Error(type);
