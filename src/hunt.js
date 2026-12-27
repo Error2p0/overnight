@@ -21,13 +21,13 @@ export const POOL = {
   C9: ['mirror', 'shift', 'numbers', 'symbols', 'grid', 'logic', 'every2', 'backwards']
 };
 export const RULES = {
-  notFirst: (x) => x !== 1, notLast: (x, _, m) => x !== m, even: (x) => x % 2 === 0, odd: (x) => x % 2 === 1, gt: (x, n) => x > n, lt: (x, n) => x < n, not: (x, n) => x !== n, nextTo: (x, n) => Math.abs(x - n) === 1, notNextTo: (x, n) => Math.abs(x - n) !== 1 && x !== n
+  notFirst: (x) => x !== 1, notLast: (x, _, m) => x !== m, even: (x) => x % 2 === 0, odd: (x) => x % 2 === 1, gt: (x, n) => x > n, lt: (x, n) => x < n, not: (x, n) => x !== n, nextTo: (x, n) => Math.abs(x - n) === 1, notNextTo: (x, n) => Math.abs(x - n) !== 1 // samo číslo n pravidlu vyhovuje, preto musí byť odpoveď jediná aj pri tomto čítaní
 };
 export const logicSolutions = (rules, m) => Array.from({ length: m }, (_, i) => i + 1).filter(x => rules.every(([k, n]) => RULES[k](x, n, m)));
 function makeLogic(rng, place, places) {
   const others = rng.shuffle(places.filter(p => p !== place)).slice(0, 4); const row = rng.shuffle([place, ...others]); const m = row.length, x = row.indexOf(place) + 1;
   const all = [['notFirst'], ['notLast'], ['even'], ['odd']]; for (let n = 1; n <= m; ++n) all.push(['gt', n], ['lt', n], ['not', n], ['nextTo', n], ['notNextTo', n]);
-  const valid = all.filter(r => logicSolutions([r], m).includes(x) && logicSolutions([r], m).length >= 2 && logicSolutions([r], m).length < m);
+  const valid = all.filter(r => !(r[0] === 'notNextTo' && r[1] === x) && logicSolutions([r], m).includes(x) && logicSolutions([r], m).length >= 2 && logicSolutions([r], m).length < m);
   for (let t = 0; t < 400; ++t) {
     const rules = rng.shuffle(valid).slice(0, 3); if (new Set(rules.map(r => r[0])).size < 3) continue;
     if (logicSolutions(rules, m).length === 1 && rules.every(r => logicSolutions(rules.filter(q => q !== r), m).length > 1)) return { row, rules };

@@ -10,4 +10,7 @@
 - First heading font had no Slovak letters č, ď, ľ, ť; the glyph test caught it. Replaced by Baloo 2.
 - First version of the overflow test missed overlapping texts; I saw it in the rendered PDF and added an overlap check.
 - Solver test 1 (30 hunts, 150 cards, 3 fresh agents): 150 of 150 right. Audit of 180 riddles against all 30 places: 180 of 180 right, but 49 were rewritten because the wording was unnatural or a second answer was thinkable. The logic rule "not at the end of the row" was ambiguous and is now "not the last one".
+- Solver test 2 (21 new hunts, 9 of them English, 3 fresh agents): 105 of 105 cards right, 51 hunts and 255 cards in total. It still found two real faults: a logic rule that can be read two ways ("not right next to number 5" when the answer could be 5 itself), solved only with the hint, and a letter grid printed over the code boxes on long answers. Both fixed, both now covered by tests. In the path cards the star was replaced by a ball, because the star marks hiding places.
+- Known limit: the solvers are language models, not children.
+- jsPDF updated from 3 to 4 because of published security problems in features we do not use.
 - Payments are not connected. Prices are a proposal and the page says so.

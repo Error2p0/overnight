@@ -10,5 +10,5 @@
 - [x] H8 List of the 20 least certain clues. *Accept: NEISTE-STOPY.md.*
 
 ## Pass 2
-- [ ] H9 20 more solved hunts (50 in total) after the rewrites, some in English.
+- [x] H9 20 more solved hunts (50 in total) after the rewrites, some in English.
 - [ ] H10 Second audit of the riddles.
