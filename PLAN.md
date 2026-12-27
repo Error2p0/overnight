@@ -8,3 +8,4 @@
 - [x] R6 Úvod a cenník. Skúška: bez spojenia na internet, funguje na mobile.
 - [x] R7 Pohľad prísneho účtovníka, opravy v DECISIONS.md.
 - [x] R8 Viac poškodených faktúr. Výsledok: v poslednom behu (180 kusov) rovnaký verdikt ako oficiálne pravidlá vo všetkých prípadoch. Zoznam čísel pravidiel sa pri asi 20 % líši, najmä keď v súbore chýba celá časť.
+- [x] R9 Poradie údajov a neznáme údaje podľa zoznamu Peppol. Skúška: prehodené údaje sa nahlásia, oficiálne ukážky zostanú čisté. Kontrola hneď našla chybu v našom vlastnom ukážkovom dobropise.
