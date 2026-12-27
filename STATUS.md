@@ -14,5 +14,6 @@ Projects live in branches named like their folders. To resume: `git clone -b <na
 - 01:25 treasure-hunt: generator, 30 places, 14 clue types, app, 1,000-hunt test green, browser tests green
 - 01:26–03:48 paused by the usage limit of the account
 - 03:50 treasure-hunt: solver agents restarted (first attempt was cut off, no results)
-- 04:00 treasure-hunt: 30 hunts solved by fresh agents (150 of 150 cards), unclear clues rewritten – pass 1 done
-- 04:00 invoice-reader: official Peppol examples and official rule files downloaded, building
+- 03:50 treasure-hunt: 30 hunts solved by fresh agents (150 of 150 cards), unclear clues rewritten – pass 1 done
+- 03:50 invoice-reader: official Peppol examples and official rule files downloaded, building
+- 04:08 invoice-reader: app, exports, pages, accountant review; 23 tests green, same verdict as the official rules on 154 official assertions – pass 1 done for all four. Pass 2 started
